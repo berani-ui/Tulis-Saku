@@ -2,21 +2,19 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1e5bd8">
-<title>Kantor Saku – Dokumen & Tabel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#2b579a">
+<title>Tulis Saku – Dokumen di HP</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="ikon-192.png">
 <link rel="apple-touch-icon" href="ikon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<!-- huruf pengganti yang ukurannya sama dengan Calibri, Cambria, Times New Roman, Arial, Courier New (agar tata letak sama di HP) -->
+<!-- huruf pengganti yang ukurannya sama dengan Calibri, Cambria, Times New Roman, Arial, Courier New -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400;1,700&display=swap">
@@ -25,54 +23,52 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cousine:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <style>
-:root{--biru:#1e5bd8;--hijau:#118a4e;--merah:#d93a3a;--abu:#f2f4f8;--garis:#d9dee8;--teks:#1d2330;--pudar:#6b7487}
+:root{--biru:#2b579a;--biru2:#1e3f73;--muda:#e8eef8;--abu:#f3f4f7;--garis:#dde1e8;--teks:#1f2430;--pudar:#6b7385;--merah:#d23b3b;--panel:#ffffff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--teks);background:var(--abu)}
-button{font:inherit;cursor:pointer}
+html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--teks);background:var(--abu);overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer}
 .layar{display:none;height:100%;flex-direction:column}
 .layar.aktif{display:flex}
-/* ---------- Beranda ---------- */
-#beranda{overflow:auto}
-.kepala{background:linear-gradient(135deg,#1e5bd8,#5b3fd1);color:#fff;padding:22px 18px 28px}
-.kepala h1{margin:0;font-size:24px}
+
+/* ================= BERANDA ================= */
+#beranda{overflow:auto;max-width:640px;margin:0 auto}
+.kepala{background:var(--biru);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 18px 54px}
+.kepala h1{margin:0;font-size:24px;display:flex;align-items:center;gap:10px}
 .kepala p{margin:4px 0 0;opacity:.85;font-size:14px}
-.tombol-besar{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px;margin-top:-16px}
-.kartu{background:#fff;border:0;border-radius:16px;padding:16px 12px;box-shadow:0 2px 10px rgba(0,0,0,.08);text-align:center;font-weight:600;font-size:15px}
-.kartu .ik{display:block;font-size:30px;margin-bottom:6px}
-.kartu.doc{color:var(--biru)} .kartu.tab{color:var(--hijau)}
-.kartu.buka{grid-column:1/-1;color:#5b3fd1;display:flex;align-items:center;justify-content:center;gap:8px}
-.kartu.buka .ik{display:inline;font-size:22px;margin:0}
-.judul-bagian{padding:20px 18px 6px;font-weight:700;font-size:15px;color:var(--pudar)}
-#daftarFile{padding:0 12px 20px}
-.item{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:12px;margin-bottom:8px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.item .ik{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;flex:none}
-.item .ik.doc{background:var(--biru)} .item .ik.tab{background:var(--hijau)}
+.aksi-utama{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px;margin-top:-36px}
+.kartu{background:#fff;border:0;border-radius:16px;padding:18px 12px;box-shadow:0 3px 12px rgba(0,0,0,.08);font-weight:700;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.kartu .ik{font-size:30px;line-height:1}
+.kartu small{font-weight:400;color:var(--pudar);font-size:12px}
+.templat{display:flex;gap:10px;overflow-x:auto;padding:14px 16px 4px;scrollbar-width:none}
+.templat::-webkit-scrollbar{display:none}
+.templat button{flex:none;width:104px;border:0;background:none;padding:0;text-align:center;font-size:13px}
+.templat .kertas-mini{height:132px;background:#fff;border:1px solid var(--garis);border-radius:8px;margin-bottom:6px;padding:12px 10px;display:flex;flex-direction:column;gap:5px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.kertas-mini i{display:block;height:4px;background:#d5dbe6;border-radius:2px}
+.kertas-mini i.j{background:var(--biru);height:6px;width:70%;margin:0 auto 4px}
+.judul-bagian{padding:18px 18px 6px;font-weight:700;font-size:14px;color:var(--pudar)}
+#daftarFile{padding:0 12px 10px}
+.item{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:10px 6px 10px 12px;margin-bottom:8px}
+.item .ikf{width:38px;height:46px;border-radius:6px;background:var(--biru);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;flex:none}
 .item .info{flex:1;min-width:0}
 .item .nama{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item .tgl{font-size:12px;color:var(--pudar)}
-.item .hapus{border:0;background:none;font-size:18px;padding:8px;color:var(--pudar)}
-.kosong{text-align:center;color:var(--pudar);padding:24px;font-size:14px}
-.kaki{text-align:center;font-size:12px;color:var(--pudar);padding:10px 0 16px}
-/* ---------- Bar atas editor ---------- */
-.bar{display:flex;align-items:center;gap:6px;padding:8px;color:#fff;flex:none}
-.bar.doc{background:var(--biru)} .bar.tab{background:var(--hijau)}
-.bar .ikon{border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:10px;min-width:40px;height:40px;font-size:18px}
-.bar .namaFile{flex:1;min-width:0;background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:10px;height:40px;padding:0 10px;font-size:15px;font-weight:600}
-.bar .namaFile::placeholder{color:#dfe7ff}
-.bar .simpan{background:#fff;border:0;border-radius:10px;height:40px;padding:0 12px;font-weight:700}
-.bar.doc .simpan{color:var(--biru)} .bar.tab .simpan{color:var(--hijau)}
-/* ---------- Toolbar ---------- */
-.alat{display:flex;gap:4px;overflow-x:auto;padding:6px;background:#fff;border-bottom:1px solid var(--garis);flex:none;scrollbar-width:none}
-.alat::-webkit-scrollbar{display:none}
-.alat button,.alat select,.alat label.btn{flex:none;min-width:40px;height:40px;border:1px solid var(--garis);background:#fff;border-radius:9px;font-size:16px;display:flex;align-items:center;justify-content:center;padding:0 8px;color:var(--teks)}
-.alat select{font-size:14px;padding:0 4px}
-.alat .pemisah{width:1px;background:var(--garis);margin:4px 2px;flex:none}
-.alat button.on{background:#e6eeff;border-color:var(--biru);color:var(--biru)}
-.alat input[type=color]{position:absolute;opacity:0;width:0;height:0}
-.mode{font-size:13px!important;font-weight:600}
-/* ---------- Dokumen ---------- */
-#areaDoc{flex:1;overflow:auto;padding:12px 8px 40px;background:#e8ebf1}
-/* isi dokumen (dipakai di layar & saat cetak PDF) */
+.item .titik3{border:0;background:none;font-size:22px;width:44px;height:44px;color:var(--pudar)}
+.kosong{text-align:center;color:var(--pudar);padding:22px;font-size:14px}
+.kaki{text-align:center;font-size:12px;color:var(--pudar);padding:8px 0 calc(16px + env(safe-area-inset-bottom))}
+#btnPasang{display:none;margin:14px 16px 0;width:calc(100% - 32px);flex-direction:row;justify-content:center;color:#c2410c}
+
+/* ================= EDITOR ================= */
+.atas{flex:none;display:flex;align-items:center;gap:2px;background:var(--biru);color:#fff;padding:calc(6px + env(safe-area-inset-top)) 4px 6px}
+.atas button{border:0;background:none;color:#fff;min-width:44px;height:44px;border-radius:10px;font-size:20px;display:flex;align-items:center;justify-content:center}
+.atas button:active{background:rgba(255,255,255,.15)}
+.atas button:disabled{opacity:.4}
+.atas .judul{flex:1;min-width:0;text-align:left;font-size:16px;font-weight:600;padding:0 6px;justify-content:flex-start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;line-height:44px}
+.atas .simpan{background:#fff;color:var(--biru);font-size:14px;font-weight:700;padding:0 12px;height:36px;margin-left:4px;border-radius:18px}
+#statusSimpan{font-size:11px;opacity:.8;margin-right:4px;white-space:nowrap}
+#areaDoc{flex:1;overflow:auto;background:#dfe3ea;padding:12px 8px 140px;-webkit-overflow-scrolling:touch}
+body.baca #areaDoc{padding-bottom:96px}
+
+/* isi dokumen (layar & cetak) */
 .konten{font-family:Calibri,Carlito,Arial,sans-serif;font-size:12pt;line-height:1.5;color:#000;word-wrap:break-word;outline:none}
 .konten img{max-width:100%;height:auto}
 .konten table{border-collapse:collapse;width:100%;margin:8px 0}
@@ -84,287 +80,184 @@ button{font:inherit;cursor:pointer}
 .konten hr.pisah-hal{border:0;border-top:2px dashed #8fa3cc;margin:8px 0;height:0;position:relative;overflow:visible}
 .konten hr.pisah-hal:after{content:"halaman baru";position:absolute;right:0;top:-9px;font:9pt system-ui,sans-serif;color:#8fa3cc;background:#fff;padding:0 4px}
 .cetak hr.pisah-hal{visibility:hidden}
-.hfx{position:absolute}
 .konten .tab-kanan{display:flex;align-items:baseline}
 .konten .tab-kanan .ti-kiri{white-space:pre-wrap}
 .konten .tab-kanan .ti-titik{flex:1 1 0;min-width:6px;margin:0 2px;overflow:hidden;white-space:nowrap;direction:rtl;user-select:none}
 .konten .ti-hyphen{border-bottom:1px dashed currentColor}.konten .ti-underscore{border-bottom:1px solid currentColor}
 .konten .tab-kanan .ti-kanan{white-space:nowrap}
-#areaDoc.ketik #halaman{overflow-x:auto}
-#halaman:empty:before{content:"Mulai mengetik di sini…";color:#aab}
-/* Mode Ketik: kertas mengikuti layar */
-#areaDoc.ketik #halaman{background:#fff;max-width:800px;margin:0 auto;min-height:80vh;padding:28px 22px;box-shadow:0 1px 6px rgba(0,0,0,.12)}
-#areaDoc.ketik #lapis{display:none}
-/* Mode Halaman: lembar kertas asli, diperkecil agar muat layar */
+#halaman img.dipilih{outline:3px solid #2b7bff;outline-offset:2px}
+#halaman:empty:before{content:"Ketuk di sini lalu mulai mengetik…";color:#aab}
+.hfx{position:absolute}
+.hf{position:absolute;display:flex;gap:8px;font:9pt Calibri,Carlito,Arial,sans-serif;color:#555;line-height:1.2}
+.hf span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hf span:nth-child(2){text-align:center}.hf span:nth-child(3){text-align:right}
+
+/* tampilan Ponsel */
+#areaDoc.ponsel #halaman{background:#fff;min-height:70vh;padding:20px 16px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.12);overflow-x:auto}
+#areaDoc.ponsel #lapis{display:none}
+/* tampilan Halaman */
 #bingkai{margin:0 auto}
 #areaDoc.lembar #kertas{position:relative;transform-origin:0 0}
 #areaDoc.lembar #halaman{position:relative;z-index:1;box-sizing:border-box;background:transparent}
 #lapis{position:absolute;inset:0;z-index:0;pointer-events:none}
-.lembar-kertas{position:absolute;left:0;width:100%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.18)}
-.lembar-kertas .garis-margin{position:absolute;border:1px dashed #c9d3e6}
-.hf{position:absolute;display:flex;gap:8px;font:9pt Calibri,Arial,sans-serif;color:#555;line-height:1.2}
-.hf span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hf span:nth-child(2){text-align:center}.hf span:nth-child(3){text-align:right}
-.label-hal{position:absolute;right:6px;font-size:10pt;color:#8a94a8}
-.modal fieldset{border:1px solid var(--garis);border-radius:12px;padding:10px 12px 0;margin:0 0 12px}
-.modal legend{font-weight:700;font-size:14px;padding:0 4px}
-.baris2{display:flex;gap:8px}.baris2>*{flex:1}
-.status{flex:none;font-size:12px;color:var(--pudar);background:#fff;border-top:1px solid var(--garis);padding:6px 10px;display:flex;justify-content:space-between}
-/* ---------- Tabel ---------- */
-.rumus{display:flex;gap:6px;padding:6px;background:#fff;border-bottom:1px solid var(--garis);flex:none;align-items:center}
-.rumus .alamat{min-width:52px;text-align:center;font-weight:700;color:var(--hijau);background:#e7f5ee;border-radius:8px;padding:9px 4px;font-size:14px}
-.rumus input{flex:1;min-width:0;height:40px;border:1px solid var(--garis);border-radius:9px;padding:0 10px;font-size:16px}
-.rumus button{height:40px;min-width:40px;border:0;border-radius:9px;background:var(--hijau);color:#fff;font-size:16px}
-#areaTab{flex:1;overflow:auto;background:#fff;position:relative}
-#grid{border-collapse:separate;border-spacing:0;font-size:14px;user-select:none}
-#grid th{position:sticky;background:#eef1f5;color:var(--pudar);font-weight:600;font-size:12px;border-right:1px solid var(--garis);border-bottom:1px solid var(--garis);z-index:2}
-#grid thead th{top:0;height:26px}
-#grid tbody th{left:0;width:38px;min-width:38px;z-index:1}
-#grid thead th.sudut{left:0;z-index:3}
-#grid td{border-right:1px solid #e4e7ed;border-bottom:1px solid #e4e7ed;height:30px;padding:0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:0}
-#grid td.pilih{outline:2px solid var(--hijau);outline-offset:-2px;background:#f0faf4}
-#grid td.err{color:var(--merah)}
-#grid th.aktif{background:#cfe9db;color:var(--hijau)}
-.tabSheet{flex:none;display:flex;gap:4px;overflow-x:auto;background:#eef1f5;border-top:1px solid var(--garis);padding:6px}
-.tabSheet button{flex:none;border:1px solid var(--garis);background:#fff;border-radius:8px;height:34px;padding:0 12px;font-size:14px}
-.tabSheet button.on{background:var(--hijau);color:#fff;border-color:var(--hijau)}
-/* ---------- Modal & toast ---------- */
-.latar{position:fixed;inset:0;background:rgba(15,20,35,.45);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.lembar-kertas{position:absolute;left:0;width:100%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.label-hal{position:absolute;left:0;right:0;text-align:center;font:11pt system-ui,sans-serif;color:#7d879b}
+
+/* tombol Edit melayang (mode baca) */
+#fab{position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));height:56px;padding:0 22px 0 18px;border:0;border-radius:28px;background:var(--biru);color:#fff;font-size:16px;font-weight:700;box-shadow:0 6px 18px rgba(43,87,154,.45);display:none;align-items:center;gap:8px;z-index:20}
+body.baca #edit #fab{display:flex}
+#infoBaca{position:fixed;left:14px;bottom:calc(30px + env(safe-area-inset-bottom));background:rgba(31,36,48,.75);color:#fff;font-size:12px;padding:6px 10px;border-radius:14px;display:none;z-index:19}
+body.baca #edit #infoBaca{display:block}
+
+/* ================= PANEL PERINTAH (bawah, di atas keyboard) ================= */
+#panel{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--garis);z-index:30;box-shadow:0 -4px 14px rgba(0,0,0,.08);padding-bottom:env(safe-area-inset-bottom)}
+body.baca #panel{display:none}
+#alat{display:flex;gap:6px;overflow-x:auto;padding:8px 8px 6px;scrollbar-width:none;min-height:60px;align-items:center}
+#alat::-webkit-scrollbar{display:none}
+.tb{flex:none;min-width:46px;height:46px;border:1px solid var(--garis);background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 10px;font-size:17px;position:relative}
+.tb.lebar{font-size:14px;font-weight:600}
+.tb.on{background:var(--muda);border-color:var(--biru);color:var(--biru)}
+.tb:active{transform:scale(.96)}
+.tb small{font-size:10px;color:var(--pudar);position:absolute;bottom:2px;left:0;right:0;text-align:center;font-weight:400}
+.tb.bertabel{flex-direction:column;gap:0;font-size:15px;padding-bottom:10px}
+.pemisah{flex:none;width:1px;height:30px;background:var(--garis);margin:0 2px}
+.ukur{display:flex;align-items:center;border:1px solid var(--garis);border-radius:12px;height:46px;flex:none;overflow:hidden}
+.ukur button{border:0;background:#fff;height:44px;min-width:42px;font-size:15px;font-weight:700}
+.ukur span{min-width:38px;text-align:center;font-weight:700;font-size:15px;border-left:1px solid var(--garis);border-right:1px solid var(--garis);line-height:44px}
+#tab{display:flex;border-top:1px solid var(--garis);align-items:stretch}
+#tabGulir{flex:1;min-width:0;display:flex;overflow-x:auto;scrollbar-width:none}
+#tabGulir::-webkit-scrollbar{display:none}
+#tab button{flex:none;border:0;background:none;padding:0 14px;height:42px;font-size:13px;font-weight:600;color:var(--pudar);border-top:3px solid transparent;white-space:nowrap}
+#tab button.on{color:var(--biru);border-top-color:var(--biru)}
+#tab button.ctx{color:#b45309}
+#tab button.ctx.on{color:#b45309;border-top-color:#b45309}
+#tab .selesai{flex:none;color:#fff!important;background:var(--biru)!important;border-radius:0;font-weight:700}
+
+/* ================= LEMBAR PILIHAN (bottom sheet) ================= */
+.latar{position:fixed;inset:0;background:rgba(15,20,35,.4);display:none;align-items:flex-end;justify-content:center;z-index:50}
 .latar.buka{display:flex}
-.modal{background:#fff;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
-@media(min-width:600px){.latar{align-items:center}.modal{border-radius:18px}}
-.modal h3{margin:0 0 10px;font-size:17px}
-.modal p{margin:0 0 12px;color:var(--pudar);font-size:14px}
-.modal input,.modal textarea,.modal select{width:100%;font-size:16px;padding:10px;border:1px solid var(--garis);border-radius:10px;margin-bottom:12px;font-family:inherit}
-.modal textarea{min-height:140px}
-.modal label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:#1d2330}
-.pilihan{display:flex;flex-direction:column;gap:8px}
-.pilihan button{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--garis);background:#fff;border-radius:12px;padding:12px;font-size:15px}
-.pilihan button b{display:block}
-.pilihan button small{color:var(--pudar)}
-.pilihan .ik{font-size:24px;width:32px;text-align:center}
-.aksi{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
-.aksi button{border:0;border-radius:10px;padding:11px 16px;font-weight:600;font-size:15px;background:var(--abu)}
+.sheetbox{background:#fff;width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom));max-height:82vh;overflow:auto;animation:naik .18s ease-out}
+@keyframes naik{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+.sheetbox:before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:#cfd4de;margin:0 auto 10px}
+.sheetbox h3{margin:0 0 4px;font-size:17px}
+.sheetbox p.ket{margin:0 0 12px;color:var(--pudar);font-size:13px}
+.sheetbox label.l{display:block;font-size:13px;font-weight:600;margin:10px 0 6px}
+.sheetbox input[type=text],.sheetbox input[type=number],.sheetbox select,.sheetbox textarea{width:100%;font-size:16px;padding:11px;border:1px solid var(--garis);border-radius:10px;font-family:inherit;background:#fff}
+.opsi{display:flex;flex-direction:column;gap:6px}
+.opsi button{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--garis);background:#fff;border-radius:12px;padding:12px;font-size:15px;min-height:52px}
+.opsi button.on{border-color:var(--biru);background:var(--muda)}
+.opsi button .ik{font-size:22px;width:30px;text-align:center;flex:none}
+.opsi button b{display:block}.opsi button small{color:var(--pudar)}
+.opsi button .cek{margin-left:auto;color:var(--biru);font-weight:800;visibility:hidden}.opsi button.on .cek{visibility:visible}
+.chip{display:flex;flex-wrap:wrap;gap:8px}
+.chip button{border:1px solid var(--garis);background:#fff;border-radius:20px;padding:9px 14px;font-size:14px;min-height:40px}
+.chip button.on{background:var(--biru);color:#fff;border-color:var(--biru)}
+.palet{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.palet button{aspect-ratio:1;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--garis)}
+.grid-tabel{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:300px;margin:8px auto}
+.grid-tabel span{aspect-ratio:1;border:1px solid var(--garis);border-radius:4px}
+.grid-tabel span.on{background:var(--muda);border-color:var(--biru)}
+.simbol{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.simbol button{height:44px;border:1px solid var(--garis);background:#fff;border-radius:8px;font-size:20px}
+.baris2{display:flex;gap:8px}.baris2>*{flex:1;min-width:0}
+.aksi{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.aksi button{border:0;border-radius:12px;padding:12px 18px;font-weight:700;font-size:15px;background:var(--abu)}
 .aksi button.utama{background:var(--biru);color:#fff}
 .aksi button.bahaya{background:var(--merah);color:#fff}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#1d2330;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;transition:.25s;z-index:60;max-width:90%;text-align:center}
-#toast.tampil{transform:translateX(-50%) translateY(0)}
-#muat{position:fixed;inset:0;background:rgba(255,255,255,.7);display:none;align-items:center;justify-content:center;z-index:70;font-weight:600}
+.cekbaris{display:flex;gap:10px;align-items:center;font-size:14px;padding:8px 0}
+.cekbaris input{width:22px;height:22px}
+#toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;background:#1f2430;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;transition:.2s;z-index:60;max-width:88%;text-align:center;pointer-events:none}
+#toast.tampil{transform:translateX(-50%);opacity:1}
+#muat{position:fixed;inset:0;background:rgba(255,255,255,.75);display:none;align-items:center;justify-content:center;z-index:70;font-weight:700;font-size:15px;text-align:center;padding:20px}
 #muat.buka{display:flex}
+@media(min-width:700px){ .sheetbox{border-radius:18px;margin-bottom:20px} .latar{align-items:center} }
 </style>
 </head>
-<body>
+<body class="baca">
 
 <!-- ================= BERANDA ================= -->
 <section id="beranda" class="layar aktif">
-  <div class="kepala">
-    <h1>📁 Kantor Saku</h1>
-    <p>Buat, baca, dan edit Dokumen & Tabel di HP</p>
+  <div class="kepala"><h1>📝 Tulis Saku</h1><p>Buat & edit dokumen Word di HP, simpan ke Word atau PDF</p></div>
+  <div class="aksi-utama">
+    <button class="kartu" onclick="dokBaru('kosong')"><span class="ik">＋</span>Dokumen baru<small>halaman kosong</small></button>
+    <button class="kartu" onclick="$('inBuka').click()"><span class="ik">📂</span>Buka file<small>.docx atau .txt</small></button>
   </div>
-  <div class="tombol-besar">
-    <button class="kartu doc" onclick="dokBaru()"><span class="ik">📝</span>Dokumen Baru<br><small style="font-weight:400;color:#6b7487">seperti Word</small></button>
-    <button class="kartu tab" onclick="tabBaru()"><span class="ik">📊</span>Tabel Baru<br><small style="font-weight:400;color:#6b7487">seperti Excel</small></button>
-    <button class="kartu buka" onclick="document.getElementById('inBuka').click()"><span class="ik">📂</span>Buka File (.docx, .xlsx, .csv, .txt)</button>
+  <input type="file" id="inBuka" hidden accept=".docx,.txt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
+  <div class="judul-bagian">Mulai dari templat</div>
+  <div class="templat">
+    <button onclick="dokBaru('tugas')"><div class="kertas-mini"><i class="j"></i><i style="width:50%;margin:0 auto"></i><i style="height:40px;width:40px;margin:8px auto;border-radius:50%"></i><i style="width:60%;margin:0 auto"></i><i style="width:45%;margin:0 auto"></i></div>Sampul tugas</button>
+    <button onclick="dokBaru('makalah')"><div class="kertas-mini"><i class="j"></i><i></i><i></i><i style="width:80%"></i><i></i><i style="width:60%"></i></div>Makalah / laporan</button>
+    <button onclick="dokBaru('surat')"><div class="kertas-mini"><i style="width:40%;margin-left:auto"></i><i style="width:55%"></i><i></i><i></i><i style="width:70%"></i><i style="width:35%;margin-left:auto;margin-top:8px"></i></div>Surat</button>
+    <button onclick="dokBaru('catatan')"><div class="kertas-mini"><i class="j" style="margin:0 0 4px;width:50%"></i><i style="width:85%"></i><i style="width:75%"></i><i style="width:80%"></i><i style="width:60%"></i></div>Catatan berpoin</button>
   </div>
-  <input type="file" id="inBuka" hidden accept=".docx,.xlsx,.xls,.csv,.txt,.ods,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain,text/csv">
-  <button class="kartu" id="btnPasang" style="display:none;margin:12px 16px 0;width:calc(100% - 32px);color:#d9480f" onclick="pasangApp()">📲 Pasang sebagai aplikasi di HP</button>
-  <div class="judul-bagian">Dokumen Saya <small style="font-weight:400">(tersimpan otomatis di HP ini)</small></div>
+  <button class="kartu" id="btnPasang" onclick="pasangApp()">📲 Pasang sebagai aplikasi di HP</button>
+  <div class="judul-bagian">Dokumen terakhir <small style="font-weight:400">(tersimpan otomatis di HP ini)</small></div>
   <div id="daftarFile"></div>
   <div class="kaki">Created by ALF KEREN</div>
 </section>
 
-<!-- ================= EDITOR DOKUMEN ================= -->
-<section id="edDoc" class="layar">
-  <div class="bar doc">
-    <button class="ikon" onclick="keBeranda()" title="Kembali">←</button>
-    <input class="namaFile" id="namaDoc" placeholder="Nama dokumen">
-    <button class="simpan" onclick="menuSimpanDoc()">💾 Simpan</button>
+<!-- ================= EDITOR ================= -->
+<section id="edit" class="layar">
+  <div class="atas">
+    <button onclick="keBeranda()" title="Kembali">←</button>
+    <button class="judul" id="judulDok" onclick="gantiNama()">Dokumen</button>
+    <span id="statusSimpan"></span>
+    <button id="btnUndo" onmousedown="event.preventDefault()" onclick="urungkan()" title="Batalkan">↶</button>
+    <button id="btnRedo" onmousedown="event.preventDefault()" onclick="ulangi()" title="Ulangi">↷</button>
+    <button class="simpan" onclick="menuSimpan()">Simpan</button>
   </div>
-  <div class="alat" id="alatDoc">
-    <button class="mode" id="modeDoc" onclick="gantiModeDoc()">✏️ Edit</button>
-    <button class="mode" id="btnTampil" onclick="gantiTampilan()">📐 Halaman</button>
-    <span class="pemisah"></span>
-    <button data-c="undo" title="Batal">↶</button>
-    <button data-c="redo" title="Ulangi">↷</button>
-    <span class="pemisah"></span>
-    <button data-c="bold" title="Tebal"><b>B</b></button>
-    <button data-c="italic" title="Miring"><i>I</i></button>
-    <button data-c="underline" title="Garis bawah"><u>U</u></button>
-    <select id="pilGaya" title="Gaya paragraf">
-      <option value="P">Normal</option><option value="H1">Judul 1</option><option value="H2">Judul 2</option><option value="H3">Judul 3</option>
-    </select>
-    <select id="pilUkuran" title="Ukuran huruf">
-      <option value="">Ukuran</option><option value="1">8</option><option value="2">10</option><option value="3">12</option><option value="4">14</option><option value="5">18</option><option value="6">24</option><option value="7">36</option>
-    </select>
-    <select id="pilFont" title="Jenis huruf">
-      <option value="">Huruf</option><option>Calibri</option><option>Cambria</option><option>Arial</option><option>Times New Roman</option><option>Comic Sans MS</option><option>Georgia</option><option>Courier New</option><option>Bookman Old Style</option>
-    </select>
-    <label class="btn" title="Warna huruf" style="position:relative"><span style="border-bottom:3px solid #d93a3a;font-weight:700">A</span><input type="color" id="warnaHuruf" value="#d93a3a"></label>
-    <label class="btn" title="Stabilo" style="position:relative">🖍️<input type="color" id="warnaStabilo" value="#fff176"></label>
-    <span class="pemisah"></span>
-    <button data-c="justifyLeft" title="Rata kiri">⬅</button>
-    <button data-c="justifyCenter" title="Tengah">↔</button>
-    <button data-c="justifyRight" title="Rata kanan">➡</button>
-    <button data-c="justifyFull" title="Rata kiri-kanan">☰</button>
-    <span class="pemisah"></span>
-    <button data-c="insertUnorderedList" title="Poin">•≡</button>
-    <button data-c="insertOrderedList" title="Penomoran">1≡</button>
-    <span class="pemisah"></span>
-    <button onclick="sisipTabel()" title="Sisipkan tabel">▦</button>
-    <button onclick="halamanBaru()" title="Mulai halaman baru (page break)" style="font-size:13px">⤓ Hal. baru</button>
-    <button onclick="document.getElementById('inGambar').click()" title="Sisipkan gambar">🖼️</button>
-    <button onclick="cariGanti()" title="Cari & ganti">🔍</button>
-    <button onclick="aturHalaman()" title="Kertas, margin, header, footer, nomor halaman" style="font-size:13px">📄 Atur Halaman</button>
-    <button data-c="removeFormat" title="Hapus format">⌫</button>
-  </div>
-  <input type="file" id="inGambar" hidden accept="image/*">
-  <div id="areaDoc" class="ketik"><div id="bingkai"><div id="kertas"><div id="lapis"></div><div id="halaman" class="konten" contenteditable="true" spellcheck="false"></div></div></div></div>
-  <div class="status"><span id="infoDoc">0 kata</span><span id="simpanDoc">Tersimpan</span></div>
+  <div id="areaDoc" class="lembar"><div id="bingkai"><div id="kertas"><div id="lapis"></div><div id="halaman" class="konten" contenteditable="false" spellcheck="false"></div></div></div></div>
+  <button id="fab" onclick="aturMode(true)">✏️ Edit</button>
+  <div id="infoBaca"></div>
 </section>
 
-<!-- ================= EDITOR TABEL ================= -->
-<section id="edTab" class="layar">
-  <div class="bar tab">
-    <button class="ikon" onclick="keBeranda()" title="Kembali">←</button>
-    <input class="namaFile" id="namaTab" placeholder="Nama tabel">
-    <button class="simpan" onclick="menuSimpanTab()">💾 Simpan</button>
-  </div>
-  <div class="rumus">
-    <div class="alamat" id="alamatSel">A1</div>
-    <input id="isiSel" placeholder="Ketik isi / rumus, mis. =SUM(A1:A5)" autocomplete="off" enterkeyhint="next">
-    <button onclick="selesaiIsi(1,0)" title="Selesai, turun">↓</button>
-    <button onclick="selesaiIsi(0,1)" title="Selesai, ke kanan">→</button>
-  </div>
-  <div class="alat">
-    <button class="mode" id="modeTab" onclick="gantiModeTab()">✏️ Edit</button>
-    <span class="pemisah"></span>
-    <button onclick="tabUndo()" title="Batal">↶</button>
-    <button onclick="formatSel('b')" id="tbB" title="Tebal"><b>B</b></button>
-    <button onclick="formatSel('i')" id="tbI" title="Miring"><i>I</i></button>
-    <button onclick="formatSel('al','l')" title="Rata kiri">⬅</button>
-    <button onclick="formatSel('al','c')" title="Tengah">↔</button>
-    <button onclick="formatSel('al','r')" title="Rata kanan">➡</button>
-    <label class="btn" title="Warna sel" style="position:relative">🎨<input type="color" id="warnaSel" value="#fff59d"></label>
-    <span class="pemisah"></span>
-    <button onclick="autoJumlah()" title="Jumlah otomatis">Σ</button>
-    <button onclick="isiKeBawah()" title="Salin rumus ke bawah" style="font-size:13px">⤓ Isi</button>
-    <button onclick="tempelData()" title="Tempel dari spreadsheet" style="font-size:13px">📋 Tempel</button>
-    <button onclick="hapusIsi()" title="Hapus isi sel">🧹</button>
-    <span class="pemisah"></span>
-    <button onclick="tambahBaris()" style="font-size:13px">+ Baris</button>
-    <button onclick="tambahKolom()" style="font-size:13px">+ Kolom</button>
-    <button onclick="lebarKolom(20)" title="Kolom lebih lebar" style="font-size:13px">↔+</button>
-    <button onclick="lebarKolom(-20)" title="Kolom lebih sempit" style="font-size:13px">↔−</button>
-    <button onclick="aturHalaman()" title="Kertas, header, footer, nomor untuk PDF" style="font-size:13px">📄 Atur Halaman</button>
-    <button onclick="bantuanRumus()" title="Daftar rumus">ƒx ?</button>
-  </div>
-  <div id="areaTab"><table id="grid"></table></div>
-  <div class="tabSheet" id="tabSheet"></div>
-</section>
+<!-- panel perintah -->
+<div id="panel">
+  <div id="alat"></div>
+  <div id="tab"></div>
+</div>
 
-<div class="latar" id="latar" onclick="if(event.target===this)tutupModal()"><div class="modal" id="modal"></div></div>
+<input type="file" id="inGambar" hidden accept="image/*">
+<div class="latar" id="latar"><div class="sheetbox" id="sheet"></div></div>
 <div id="toast"></div>
 <div id="muat">⏳ Sedang memproses…</div>
 
 <script>
 /* =========================================================
-   Kantor Saku — Created by ALF KEREN
+   Tulis Saku — editor dokumen untuk HP. Created by ALF KEREN
    ========================================================= */
-const $ = id => document.getElementById(id);
-let fileAktif = null;          // {id, jenis:'doc'|'tab', nama, isi, ubah}
-let timerSimpan = null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let fileAktif=null, timerSimpan=null, modeEdit=false;
 
-/* ---------- Popup buatan sendiri (tanpa alert/confirm) ---------- */
-function bukaModal(html){ $('modal').innerHTML = html; $('latar').classList.add('buka'); }
-function tutupModal(){ $('latar').classList.remove('buka'); }
-function toast(t, ms=2200){ const el=$('toast'); el.textContent=t; el.classList.add('tampil'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('tampil'),ms); }
+/* ---------- lembar pilihan, toast, tunggu (tanpa alert/confirm/prompt) ---------- */
+let saatTutup=null;
+function bukaSheet(html,onTutup){ $('sheet').innerHTML=html; $('latar').classList.add('buka'); saatTutup=onTutup||null; }
+function tutupSheet(){ $('latar').classList.remove('buka'); const f=saatTutup; saatTutup=null; if(f)f(); }
+$('latar').addEventListener('click',e=>{ if(e.target.id==='latar')tutupSheet(); });
+function toast(t,ms=2200){ const el=$('toast'); el.textContent=t; el.classList.add('tampil'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('tampil'),ms); }
 function muat(on){ $('muat').classList.toggle('buka',on); }
-function tanya(judul, pesan, labelYa='Ya', bahaya=false){
-  return new Promise(res=>{
-    bukaModal(`<h3>${judul}</h3><p>${pesan}</p><div class="aksi"><button id="mTidak">Batal</button><button id="mYa" class="${bahaya?'bahaya':'utama'}">${labelYa}</button></div>`);
-    $('mTidak').onclick=()=>{tutupModal();res(false)}; $('mYa').onclick=()=>{tutupModal();res(true)};
-  });
-}
-function minta(judul, pesan, nilai='', tipe='text'){
-  return new Promise(res=>{
-    bukaModal(`<h3>${judul}</h3><p>${pesan}</p><input id="mIn" type="${tipe}" value="${esc(nilai)}"><div class="aksi"><button id="mTidak">Batal</button><button id="mYa" class="utama">OK</button></div>`);
-    const i=$('mIn'); setTimeout(()=>i.focus(),50);
-    i.onkeydown=e=>{if(e.key==='Enter')$('mYa').click()};
-    $('mTidak').onclick=()=>{tutupModal();res(null)}; $('mYa').onclick=()=>{tutupModal();res(i.value)};
-  });
-}
-const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function tanya(judul,pesan,ya='Ya',bahaya=false){ return new Promise(r=>{ bukaSheet(`<h3>${judul}</h3><p class="ket">${pesan}</p><div class="aksi"><button id="sT">Batal</button><button id="sY" class="${bahaya?'bahaya':'utama'}">${ya}</button></div>`,()=>r(false));
+  $('sT').onclick=()=>tutupSheet(); $('sY').onclick=()=>{ saatTutup=null; tutupSheet(); r(true); }; }); }
 
-/* ---------- Penyimpanan otomatis (IndexedDB) ---------- */
-const DB = {
-  db:null, mem:{},
-  async buka(){ try{ this.db = await new Promise((ok,no)=>{const r=indexedDB.open('kantorSaku',1);r.onupgradeneeded=()=>r.result.createObjectStore('file',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}); }catch(e){ this.db=null; } },
-  tx(mode){ return this.db.transaction('file',mode).objectStore('file'); },
+/* ---------- penyimpanan otomatis (IndexedDB) ---------- */
+const DB={db:null,mem:{},
+  async buka(){ try{ this.db=await new Promise((ok,no)=>{const r=indexedDB.open('tulisSaku',1);r.onupgradeneeded=()=>r.result.createObjectStore('file',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}); }catch(e){ this.db=null; } },
+  tx(m){ return this.db.transaction('file',m).objectStore('file'); },
   async simpan(f){ if(!this.db){this.mem[f.id]=f;return} return new Promise((ok,no)=>{const r=this.tx('readwrite').put(f);r.onsuccess=ok;r.onerror=()=>no(r.error)}); },
   async semua(){ if(!this.db)return Object.values(this.mem); return new Promise(ok=>{const r=this.tx('readonly').getAll();r.onsuccess=()=>ok(r.result||[]);r.onerror=()=>ok([])}); },
   async ambil(id){ if(!this.db)return this.mem[id]; return new Promise(ok=>{const r=this.tx('readonly').get(id);r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)}); },
-  async hapus(id){ if(!this.db){delete this.mem[id];return} return new Promise(ok=>{const r=this.tx('readwrite').delete(id);r.onsuccess=ok;r.onerror=ok}); }
-};
-function idBaru(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
-function jadwalSimpan(){
-  if(!fileAktif) return;
-  const st = fileAktif.jenis==='doc'?$('simpanDoc'):null; if(st) st.textContent='Menyimpan…';
-  clearTimeout(timerSimpan); timerSimpan=setTimeout(simpanSekarang,700);
-}
+  async hapus(id){ if(!this.db){delete this.mem[id];return} return new Promise(ok=>{const r=this.tx('readwrite').delete(id);r.onsuccess=ok;r.onerror=ok}); }};
+const idBaru=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function jadwalSimpan(){ if(!fileAktif)return; $('statusSimpan').textContent='•'; clearTimeout(timerSimpan); timerSimpan=setTimeout(simpanSekarang,800); }
 async function simpanSekarang(){
-  if(!fileAktif) return;
-  if(fileAktif.jenis==='doc'){ fileAktif.isi=isiBersih(); fileAktif.nama=$('namaDoc').value||'Dokumen tanpa judul'; }
-  else { fileAktif.nama=$('namaTab').value||'Tabel tanpa judul'; }
-  fileAktif.ubah=Date.now();
-  try{ await DB.simpan(JSON.parse(JSON.stringify(fileAktif))); if(fileAktif.jenis==='doc')$('simpanDoc').textContent='Tersimpan ✓'; }
-  catch(e){ toast('⚠️ Memori HP penuh. Simpan ke file (.docx/.xlsx) ya.'); }
+  if(!fileAktif)return; clearTimeout(timerSimpan);
+  fileAktif.isi=isiBersih(); fileAktif.ubah=Date.now();
+  try{ await DB.simpan(JSON.parse(JSON.stringify(fileAktif))); $('statusSimpan').textContent='✓'; }
+  catch(e){ toast('⚠️ Memori HP penuh. Simpan ke file Word ya.'); }
 }
 
-/* ---------- Beranda ---------- */
-async function tampilBeranda(){
-  const list=(await DB.semua()).sort((a,b)=>b.ubah-a.ubah);
-  const el=$('daftarFile');
-  if(!list.length){ el.innerHTML='<div class="kosong">Belum ada dokumen.<br>Tekan <b>Dokumen Baru</b> atau <b>Tabel Baru</b> untuk mulai.</div>'; return; }
-  el.innerHTML=list.map(f=>`<div class="item" data-id="${f.id}">
-    <div class="ik ${f.jenis}">${f.jenis==='doc'?'DOC':'XLS'}</div>
-    <div class="info" onclick="bukaTersimpan('${f.id}')"><div class="nama">${esc(f.nama)}</div><div class="tgl">${new Date(f.ubah).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}</div></div>
-    <button class="hapus" onclick="hapusTersimpan('${f.id}')" title="Hapus">🗑️</button></div>`).join('');
-}
-async function hapusTersimpan(id){
-  const f=await DB.ambil(id); if(!f)return;
-  if(await tanya('Hapus dokumen?',`"${esc(f.nama)}" akan dihapus dari daftar di HP ini.`,'Hapus',true)){ await DB.hapus(id); tampilBeranda(); toast('Dihapus'); }
-}
-async function bukaTersimpan(id){ const f=await DB.ambil(id); if(!f)return; fileAktif=f; f.jenis==='doc'?tampilDoc(false):tampilTab(false); }
-async function keBeranda(){ await simpanSekarang(); fileAktif=null; tampilLayar('beranda'); tampilBeranda(); }
-function tampilLayar(id){ document.querySelectorAll('.layar').forEach(l=>l.classList.toggle('aktif',l.id===id)); }
-
-/* ---------- Buka file dari HP ---------- */
-$('inBuka').onchange=async e=>{
-  const f=e.target.files[0]; e.target.value=''; if(!f)return;
-  const ext=f.name.split('.').pop().toLowerCase(); const nama=f.name.replace(/\.[^.]+$/,'');
-  muat(true);
-  try{
-    if(ext==='docx'){
-      const ab=await f.arrayBuffer();
-      try{ const r=await bacaDocx(ab); fileAktif={id:idBaru(),jenis:'doc',nama,isi:r.html,hal:r.hal,ubah:Date.now()}; }
-      catch(err){ console.warn('Pembaca utama gagal, pakai cadangan',err);
-        const r=await mammoth.convertToHtml({arrayBuffer:ab},{styleMap:["u => u","strike => s"]});
-        fileAktif={id:idBaru(),jenis:'doc',nama,isi:r.value||'<p></p>',ubah:Date.now()}; toast('Sebagian format tidak terbaca',3000); }
-      tampilDoc(false);
-    } else if(ext==='txt'){
-      const t=await f.text();
-      fileAktif={id:idBaru(),jenis:'doc',nama,isi:t.split(/\r?\n/).map(l=>`<p>${esc(l)||'<br>'}</p>`).join(''),ubah:Date.now()}; tampilDoc(false);
-    } else if(['xlsx','xls','csv','ods'].includes(ext)){
-      const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
-      fileAktif={id:idBaru(),jenis:'tab',nama,isi:dariWorkbook(wb),ubah:Date.now()}; tampilTab(false);
-    } else if(ext==='doc'){
-      toast('File .doc lama belum bisa dibuka. Simpan dulu sebagai .docx ya.',3500);
-    } else toast('Jenis file ini belum didukung');
-    simpanSekarang();
-  }catch(err){ console.error(err); toast('❌ Gagal membuka file. File mungkin rusak atau terkunci.',3500); }
-  muat(false);
-};
-
+/* ===== MESIN DOKUMEN (dari Kantor Saku) — Created by ALF KEREN ===== */
 /* =========================================================
    Pembaca DOCX — menjaga tata letak asli (Created by ALF KEREN)
    ========================================================= */
@@ -675,101 +568,6 @@ async function bacaDocx(buf){
   return {html:isiEl.innerHTML||'<p><br></p>',hal};
 }
 
-/* ---------- Unduh / bagikan file ---------- */
-async function kirimFile(blob, namaFile, bagikan){
-  if(bagikan){
-    try{ const file=new File([blob],namaFile,{type:blob.type}); if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:namaFile}); return; } }catch(e){ if(e.name==='AbortError')return; }
-    toast('HP ini tidak mendukung Bagikan, file diunduh saja');
-  }
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=namaFile; document.body.appendChild(a); a.click();
-  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
-  toast('✅ Tersimpan: '+namaFile+' (cek folder Download)',3200);
-}
-function namaAman(n){ return (n||'dokumen').replace(/[\\/:*?"<>|#&']/g,'').trim()||'dokumen'; }
-function menuSimpan(jenis){
-  const isDoc=jenis==='doc', bisaBagi=!!navigator.canShare;
-  bukaModal(`<h3>💾 Simpan sebagai</h3><div class="pilihan">
-    ${isDoc?`<button onclick="simpanDocx()"><span class="ik">📘</span><span><b>Word (.docx)</b><small>Bisa dibuka lagi di WPS, Word, atau di sini</small></span></button>`
-           :`<button onclick="simpanXlsx()"><span class="ik">📗</span><span><b>Excel (.xlsx)</b><small>Bisa dibuka lagi di WPS, Excel, atau di sini</small></span></button>`}
-    <button onclick="simpanPdf()"><span class="ik">📕</span><span><b>PDF</b><small>Untuk dikirim/dicetak, tidak bisa diedit</small></span></button>
-    ${isDoc?`<button onclick="simpanTxt()"><span class="ik">📄</span><span><b>Teks biasa (.txt)</b><small>Hanya tulisan, tanpa format</small></span></button>`
-           :`<button onclick="simpanCsv()"><span class="ik">📄</span><span><b>CSV</b><small>Data tabel sederhana</small></span></button>`}
-    ${bisaBagi?`<label style="display:flex;gap:8px;align-items:center;font-size:14px;padding:4px"><input type="checkbox" id="cekBagi" style="width:auto;margin:0"> Langsung bagikan (WhatsApp, Drive, dll.)</label>`:''}
-  </div><div class="aksi"><button onclick="tutupModal()">Tutup</button></div>`);
-}
-const mauBagi=()=>!!($('cekBagi')&&$('cekBagi').checked);
-
-/* =========================================================
-   DOKUMEN (seperti Word)
-   ========================================================= */
-let modeEditDoc=true;
-function dokBaru(){ fileAktif={id:idBaru(),jenis:'doc',nama:'Dokumen baru',isi:'<p><br></p>',ubah:Date.now()}; tampilDoc(true); simpanSekarang(); }
-function tampilDoc(edit){
-  $('halaman').innerHTML=fileAktif.isi; $('namaDoc').value=fileAktif.nama;
-  tampilLayar('edDoc'); terapkanHalaman(); aturModeDoc(edit); hitungKata(); $('simpanDoc').textContent='Tersimpan ✓'; $('areaDoc').scrollTop=0;
-}
-function aturModeDoc(edit){
-  modeEditDoc=edit; const h=$('halaman'); h.contentEditable=edit;
-  $('modeDoc').textContent=edit?'✏️ Edit':'👁️ Baca'; $('modeDoc').classList.toggle('on',edit);
-  document.querySelectorAll('#alatDoc > :not(#modeDoc):not(.pemisah)').forEach(b=>b.style.opacity=edit?1:.35);
-  if(edit) setTimeout(()=>h.focus(),50);
-}
-function gantiModeDoc(){ aturModeDoc(!modeEditDoc); toast(modeEditDoc?'Mode Edit: ketuk halaman untuk mengetik':'Mode Baca: keyboard tidak muncul'); }
-
-// simpan posisi kursor supaya tombol/select tidak menghilangkan pilihan teks
-let rangeTersimpan=null;
-document.addEventListener('selectionchange',()=>{ const s=getSelection(); if(s.rangeCount&&$('halaman').contains(s.anchorNode)) rangeTersimpan=s.getRangeAt(0).cloneRange(); });
-function pulihkanPilihan(){ const h=$('halaman'); h.focus(); if(rangeTersimpan){const s=getSelection();s.removeAllRanges();s.addRange(rangeTersimpan);} }
-function perintah(c,v=null){ if(!modeEditDoc){toast('Tekan 👁️ Baca → ✏️ Edit dulu');return} pulihkanPilihan(); document.execCommand(c,false,v); setelahUbahDoc(); }
-document.querySelectorAll('#alatDoc button[data-c]').forEach(b=>{
-  b.addEventListener('mousedown',e=>e.preventDefault());
-  b.addEventListener('click',()=>perintah(b.dataset.c));
-});
-$('pilGaya').onchange=e=>{perintah('formatBlock',e.target.value);};
-$('pilUkuran').onchange=e=>{ if(e.target.value)perintah('fontSize',e.target.value); e.target.value=''; };
-$('pilFont').onchange=e=>{ if(e.target.value)perintah('fontName',stackFont(e.target.value)); e.target.value=''; };
-function halamanBaru(){ perintah('insertHTML','<hr class="pisah-hal"><p><br></p>'); }
-$('warnaHuruf').oninput=e=>perintah('foreColor',e.target.value);
-$('warnaStabilo').oninput=e=>{ document.execCommand('styleWithCSS',false,true); perintah('hiliteColor',e.target.value); document.execCommand('styleWithCSS',false,false); };
-$('halaman').addEventListener('input',setelahUbahDoc);
-$('namaDoc').addEventListener('input',jadwalSimpan);
-function setelahUbahDoc(){ hitungKata(); jadwalSimpan(); jadwalTata(); }
-function hitungKata(){ const c=$('halaman').cloneNode(true); c.querySelectorAll('.ti-titik').forEach(x=>x.remove()); const t=c.textContent.trim(); const n=t?t.split(/\s+/).length:0; $('infoDoc').textContent=`${n} kata · ${t.length} karakter`+(modeTampil==='lembar'?` · ${jumlahHal} halaman`:''); }
-
-async function sisipTabel(){
-  if(!modeEditDoc){toast('Tekan 👁️ Baca → ✏️ Edit dulu');return}
-  const sel=rangeTersimpan;
-  bukaModal(`<h3>▦ Sisipkan tabel</h3><p>Jumlah baris dan kolom</p>
-   <div style="display:flex;gap:8px"><input id="tbBar" type="number" value="3" min="1" max="50"><input id="tbKol" type="number" value="3" min="1" max="10"></div>
-   <div class="aksi"><button onclick="tutupModal()">Batal</button><button class="utama" id="mYa">Sisipkan</button></div>`);
-  $('mYa').onclick=()=>{
-    const r=Math.min(50,Math.max(1,+$('tbBar').value||3)), k=Math.min(10,Math.max(1,+$('tbKol').value||3));
-    let h='<table>'; for(let i=0;i<r;i++){h+='<tr>'+'<td><br></td>'.repeat(k)+'</tr>'} h+='</table><p><br></p>';
-    tutupModal(); rangeTersimpan=sel; perintah('insertHTML',h);
-  };
-}
-$('inGambar').onchange=e=>{
-  const f=e.target.files[0]; e.target.value=''; if(!f)return;
-  const rd=new FileReader(); rd.onload=()=>{
-    const img=new Image(); img.onload=()=>{ // perkecil gambar agar file tidak berat
-      const maks=1000, sk=Math.min(1,maks/img.width); const c=document.createElement('canvas');
-      c.width=img.width*sk; c.height=img.height*sk; c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-      perintah('insertHTML',`<img src="${c.toDataURL('image/jpeg',.85)}">`);
-    }; img.src=rd.result;
-  }; rd.readAsDataURL(f);
-};
-function cariGanti(){
-  bukaModal(`<h3>🔍 Cari & ganti</h3><input id="cCari" placeholder="Cari kata…"><input id="cGanti" placeholder="Ganti dengan… (boleh kosong)">
-   <p id="cInfo"></p><div class="aksi"><button onclick="tutupModal()">Tutup</button><button id="cHitung">Cari</button><button class="utama" id="cYa">Ganti semua</button></div>`);
-  const hitung=()=>{const q=$('cCari').value; if(!q)return 0; return $('halaman').innerText.split(q).length-1;};
-  $('cHitung').onclick=()=>{ $('cInfo').textContent=`Ditemukan ${hitung()} kali`; };
-  $('cYa').onclick=()=>{
-    const q=$('cCari').value, g=$('cGanti').value; if(!q)return; let n=0;
-    const w=document.createTreeWalker($('halaman'),NodeFilter.SHOW_TEXT); const nodes=[]; while(w.nextNode())nodes.push(w.currentNode);
-    nodes.forEach(t=>{ const c=t.nodeValue.split(q).length-1; if(c){n+=c; t.nodeValue=t.nodeValue.split(q).join(g);} });
-    $('cInfo').textContent=`${n} kata diganti`; setelahUbahDoc();
-  };
-}
 
 /* ---- Pengaturan halaman: kertas, margin, header, footer, nomor ---- */
 const KERTAS={A4:[210,297],F4:[215,330],Letter:[216,279],Legal:[216,356]}, PX=96/25.4, JARAK=24;
@@ -858,79 +656,7 @@ function paginasi(el,P){
   }
   return Math.max(1,Math.floor(Math.max(0,bawah-P.mt-1)/langkah)+1);
 }
-// ---- tampilan Halaman / Ketik ----
-let modeTampil=(()=>{ try{ return localStorage.getItem('ks_tampil')||(innerWidth>=700?'lembar':'ketik'); }catch(e){ return innerWidth>=700?'lembar':'ketik'; } })();
-let jumlahHal=1, timerTata=null;
-function gantiTampilan(){
-  modeTampil=modeTampil==='lembar'?'ketik':'lembar'; try{localStorage.setItem('ks_tampil',modeTampil)}catch(e){}
-  terapkanHalaman(); toast(modeTampil==='lembar'?'📐 Tampilan Halaman: batas kertas terlihat, sama dengan hasil PDF':'✍️ Tampilan Ketik: huruf besar, nyaman mengetik di HP',3000);
-}
-function terapkanHalaman(){
-  if(!fileAktif||fileAktif.jenis!=='doc')return;
-  const ad=$('areaDoc'), h=$('halaman'), k=$('kertas'), bg=$('bingkai');
-  ad.className=modeTampil; $('btnTampil').textContent=modeTampil==='lembar'?'📐 Halaman':'✍️ Ketik'; $('btnTampil').classList.toggle('on',modeTampil==='lembar');
-  if(modeTampil==='ketik'){
-    bersihkanGeser(h); k.style.cssText=''; bg.style.cssText=''; $('lapis').innerHTML='';
-    const H=hal(), U=ukurHal(H); h.style.cssText=`max-width:${Math.round(U.W)}px;padding:min(${Math.round(U.mt)}px,7vw) min(${Math.round(U.mr)}px,6vw) min(${Math.round(U.mb)}px,7vw) min(${Math.round(U.ml)}px,6vw);${gayaDasar(H)}`; hitungKata(); return;
-  }
-  tataLembar();
-}
-function tataLembar(){
-  if(!fileAktif||fileAktif.jenis!=='doc'||modeTampil!=='lembar')return;
-  const H=hal(), U=ukurHal(H), h=$('halaman'), k=$('kertas');
-  k.style.width=U.W+'px'; h.style.cssText=`padding:${U.mt}px ${U.mr}px ${U.mb}px ${U.ml}px;min-height:${U.PH}px;${gayaDasar(H)}`;
-  const N=paginasi(h,{PH:U.PH,GAP:JARAK,mt:U.mt,mb:U.mb}); jumlahHal=N;
-  const total=N*U.PH+(N-1)*JARAK; h.style.minHeight=total+'px';
-  let lap=''; for(let i=0;i<N;i++){ const y=i*(U.PH+JARAK);
-    lap+=`<div class="lembar-kertas" style="top:${y}px;height:${U.PH}px"><div class="garis-margin" style="left:${U.ml}px;right:${U.mr}px;top:${U.mt}px;bottom:${U.mb}px"></div>${htmlHF(H,i,N,U)}</div>`;
-    if(i<N-1)lap+=`<div class="label-hal" style="top:${y+U.PH+3}px">▲ halaman ${i+1} · halaman ${i+2} ▼</div>`; }
-  $('lapis').innerHTML=lap;
-  const sk=Math.min(1,($('areaDoc').clientWidth-16)/U.W);
-  k.style.transform=`scale(${sk})`; $('bingkai').style.cssText=`width:${U.W*sk}px;height:${total*sk}px`;
-  hitungKata();
-}
-const gayaDasar=H=>`font-family:${stackFont(H.font)};font-size:${H.ukuran}pt`;
-function jadwalTata(){ if(modeTampil!=='lembar')return; clearTimeout(timerTata); timerTata=setTimeout(tataLembar,250); }
-window.addEventListener('resize',jadwalTata);
-try{ document.fonts.addEventListener('loadingdone',()=>{ cacheTinggiHF={}; jadwalTata(); }); }catch(e){}
-$('halaman').addEventListener('load',jadwalTata,true);
-function aturHalaman(){
-  const H=hal(), tab=fileAktif.jenis==='tab', o=(v,t,sel)=>`<option value="${v}" ${String(sel)===String(v)?'selected':''}>${t}</option>`;
-  const rata=sel=>o('kiri','Kiri',sel)+o('tengah','Tengah',sel)+o('kanan','Kanan',sel);
-  const cm=v=>String(+(v/10).toFixed(2)).replace('.',',');
-  const mKustom=!(H.mt===H.mb&&H.mb===H.ml&&H.ml===H.mr&&[10,15,20,25,30].includes(+H.mt));
-  const adaHFfile=!!(H.headerHTML||H.footerHTML||H.headerHTML1||H.footerHTML1);
-  bukaModal(`<h3>📄 Atur halaman</h3><p>Dipakai di tampilan Halaman dan saat menyimpan ke ${tab?'PDF':'PDF dan Word (.docx)'}.</p>
-   <fieldset><legend>Kertas</legend>
-   <label>Ukuran kertas</label><select id="hKertas">${H.kertas==='Kustom'?o('Kustom',`Sesuai file (${cm(H.lebarK)} × ${cm(H.tinggiK)} cm)`,H.kertas):''}${o('A4','A4 (21 × 29,7 cm)',H.kertas)}${o('F4','F4 / Folio (21,5 × 33 cm)',H.kertas)}${o('Letter','Letter / Kuarto',H.kertas)}${o('Legal','Legal',H.kertas)}</select>
-   <div class="baris2"><div><label>Arah</label><select id="hOrient">${tab?o('auto','Otomatis',H.orient):''}${o('portrait','Tegak',H.orient)}${o('landscape','Mendatar',H.orient)}</select></div>
-   <div><label>Margin</label><select id="hMargin">${mKustom?o('kustom',`Sesuai file`,'kustom'):''}${o(10,'1 cm',H.margin)}${o(15,'1,5 cm',H.margin)}${o(20,'2 cm',H.margin)}${o(25,'2,5 cm',H.margin)}${o(30,'3 cm',H.margin)}</select></div></div>
-   ${mKustom?`<p style="margin:-6px 0 10px;font-size:12px">Margin file: atas ${cm(H.mt)}, bawah ${cm(H.mb)}, kiri ${cm(H.ml)}, kanan ${cm(H.mr)} cm</p>`:''}
-   ${tab?'':`<div class="baris2"><div><label>Huruf dasar</label><select id="hFont">${['Calibri','Cambria','Times New Roman','Arial','Comic Sans MS','Georgia','Courier New','Bookman Old Style',H.font].filter((x,i,a)=>a.indexOf(x)===i).map(x=>o(x,x,H.font)).join('')}</select></div>
-   <div><label>Ukuran</label><select id="hUkuran">${[10,11,12,13,14,16,H.ukuran].filter((x,i,a)=>a.indexOf(x)===i).sort((a,b)=>a-b).map(x=>o(x,x+' pt',H.ukuran)).join('')}</select></div></div>`}</fieldset>
-   <fieldset><legend>Header (atas) & Footer (bawah)</legend>
-   ${adaHFfile?`<label style="display:flex;gap:8px;align-items:center;font-weight:400;background:#eef4ff;border-radius:8px;padding:8px"><input type="checkbox" id="hPakaiFile" style="width:auto;margin:0" checked> Pakai header/footer dari file Word (kop, logo, dll.)</label>`:''}
-   <label>Teks header</label><div class="baris2"><input id="hHead" value="${esc(H.header)}" placeholder="mis. Tugas Bahasa Indonesia" style="flex:2"><select id="hHeadR">${rata(H.headerRata)}</select></div>
-   <label>Teks footer</label><div class="baris2"><input id="hFoot" value="${esc(H.footer)}" placeholder="mis. Nama: Budi – Kelas 6B" style="flex:2"><select id="hFootR">${rata(H.footerRata)}</select></div></fieldset>
-   <fieldset><legend>Nomor halaman</legend>
-   <div class="baris2"><div><label>Posisi</label><select id="hNoPos">${o('tidak','Tanpa nomor',H.nomorPos)}${o('bawah-tengah','Bawah tengah',H.nomorPos)}${o('bawah-kanan','Bawah kanan',H.nomorPos)}${o('bawah-kiri','Bawah kiri',H.nomorPos)}${o('atas-kanan','Atas kanan',H.nomorPos)}${o('atas-tengah','Atas tengah',H.nomorPos)}</select></div>
-   <div><label>Bentuk</label><select id="hNoFmt">${o('Halaman {n} dari {N}','Halaman 1 dari 3',H.nomorFmt)}${o('Halaman {n}','Halaman 1',H.nomorFmt)}${o('{n}','1',H.nomorFmt)}${o('- {n} -','- 1 -',H.nomorFmt)}${o('{n}/{N}','1/3',H.nomorFmt)}</select></div></div>
-   <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="hLewat" style="width:auto;margin:0" ${H.lewatiPertama?'checked':''}> Halaman pertama (sampul) tanpa header, footer & nomor</label></fieldset>
-   <div class="aksi"><button onclick="tutupModal()">Batal</button><button class="utama" id="hYa">Terapkan</button></div>`);
-  $('hYa').onclick=()=>{
-    const mg=$('hMargin').value; if(mg!=='kustom'){ H.margin=+mg; H.mt=H.mb=H.ml=H.mr=+mg; delete H.jarakHeader; delete H.jarakFooter; }
-    if($('hFont')){ H.font=$('hFont').value; H.ukuran=+$('hUkuran').value; }
-    if($('hPakaiFile')&&!$('hPakaiFile').checked){ delete H.headerHTML; delete H.footerHTML; delete H.headerHTML1; delete H.footerHTML1; }
-    Object.assign(H,{kertas:$('hKertas').value,orient:$('hOrient').value,
-      header:$('hHead').value.trim(),headerRata:$('hHeadR').value,footer:$('hFoot').value.trim(),footerRata:$('hFootR').value,
-      nomorPos:$('hNoPos').value,nomorFmt:$('hNoFmt').value,lewatiPertama:$('hLewat').checked}); delete H.nomor;
-    tutupModal(); terapkanHalaman(); jadwalSimpan();
-    toast(!tab&&modeTampil==='ketik'?'Tersimpan. Tekan ✍️ Ketik → 📐 Halaman untuk melihat batas kertas':'Pengaturan halaman diterapkan',3000); };
-}
 
-/* ---- Simpan dokumen ---- */
-function menuSimpanDoc(){ simpanSekarang(); menuSimpan('doc'); }
-async function simpanTxt(){ const b=mauBagi(); tutupModal(); kirimFile(new Blob([$('halaman').innerText],{type:'text/plain'}),namaAman($('namaDoc').value)+'.txt',b); }
 async function tungguGambar(el){ await Promise.all([...el.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r}))); }
 // PDF dokumen: setiap halaman digambar persis seperti tampilan Halaman
 // html2canvas menggambar garis bawah di posisi salah bila spasi baris besar → ganti dengan garis tepi bawah
@@ -964,32 +690,6 @@ async function pdfDokumen(){
     }
     return pdf.output('blob');
   } finally { wadah.remove(); $('muat').textContent='⏳ Sedang memproses…'; }
-}
-async function simpanPdf(){
-  const b=mauBagi(); tutupModal(); muat(true);
-  try{
-    const nama=namaAman(fileAktif.jenis==='doc'?$('namaDoc').value:$('namaTab').value)+'.pdf';
-    let blob;
-    if(fileAktif.jenis==='doc') blob=await pdfDokumen();
-    else {
-      const H=hal(), [kw,kt]=dimKertas(H), m=+H.ml; let orient=H.orient;
-      const r=htmlTabelUntukPdf(), el=r.el;
-      if(orient==='auto')orient=r.lebar>(kw-2*m)*PX?'landscape':'portrait';
-      el.style.width=Math.max(r.lebar+10,((orient==='landscape'?kt:kw)-2*m)*PX)+'px';
-      const pdf=await html2pdf().set({margin:[m,m,m,m],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:[kw,kt],orientation:orient},pagebreak:{mode:['css','legacy'],avoid:['tr','img']}}).from(el).toPdf().get('pdf');
-      const n=pdf.internal.getNumberOfPages(), pw=pdf.internal.pageSize.getWidth(), ph=pdf.internal.pageSize.getHeight();
-      for(let i=1;i<=n;i++){ pdf.setPage(i); pdf.setFontSize(9); pdf.setTextColor(85);
-        [[slotHF(H,i-1,n,true),Math.max(5,m/2)+1],[slotHF(H,i-1,n,false),ph-Math.max(5,m/2)+1]].forEach(([sl,y])=>{
-          if(sl.kiri)pdf.text(sl.kiri,m,y); if(sl.tengah)pdf.text(sl.tengah,pw/2,y,{align:'center'}); if(sl.kanan)pdf.text(sl.kanan,pw-m,y,{align:'right'}); }); }
-      blob=pdf.output('blob');
-    }
-    muat(false); kirimFile(blob,nama,b);
-  }catch(e){ console.error(e); muat(false); toast('❌ Gagal membuat PDF'); }
-}
-async function simpanDocx(){
-  const b=mauBagi(); tutupModal(); muat(true);
-  try{ const akar=document.createElement('div'); akar.innerHTML=isiBersih(); const blob=await htmlKeDocx(akar,hal()); muat(false); kirimFile(blob,namaAman($('namaDoc').value)+'.docx',b); }
-  catch(e){ console.error(e); muat(false); toast('❌ Gagal membuat .docx'); }
 }
 
 /* ---- Pengubah HTML → DOCX ---- */
@@ -1185,331 +885,514 @@ async function htmlKeDocx(akar,H){
   return D.Packer.toBlob(dok);
 }
 
+
+
+// isi tanpa tanda pilihan gambar
+const _isiBersihMesin=isiBersih;
+isiBersih=function(){ const c=$('halaman').cloneNode(true); bersihkanGeser(c); c.querySelectorAll('img.dipilih').forEach(i=>{i.classList.remove('dipilih'); if(!i.className)i.removeAttribute('class');}); c.querySelectorAll('[data-ketik]').forEach(x=>x.removeAttribute('data-ketik')); return c.innerHTML.replace(/\u200B/g,''); };
+const gayaDasar=H=>`font-family:${stackFont(H.font)};font-size:${H.ukuran}pt`;
+
 /* =========================================================
-   TABEL (seperti Excel)
+   BERANDA
    ========================================================= */
-// data: {sheets:[{nama, sel:{A1:{v,b,i,al,bg}}, baris, kolom, lebar:{A:90}}], aktif}
-let modeEditTab=true, selR=0, selC=0, riwayat=[], cache={};
-const huruf=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
-const angkaKol=s=>{let n=0;for(const ch of s)n=n*26+ch.charCodeAt(0)-64;return n-1};
-const alamat=(r,c)=>huruf(c)+(r+1);
-function sheetBaru(nama){ return {nama,sel:{},baris:50,kolom:10,lebar:{}}; }
-function tabBaru(){ fileAktif={id:idBaru(),jenis:'tab',nama:'Tabel baru',isi:{sheets:[sheetBaru('Sheet1')],aktif:0},ubah:Date.now()}; tampilTab(true); simpanSekarang(); }
-const sh=()=>fileAktif.isi.sheets[fileAktif.isi.aktif];
+async function tampilBeranda(){
+  const list=(await DB.semua()).sort((a,b)=>b.ubah-a.ubah), el=$('daftarFile');
+  if(!list.length){ el.innerHTML='<div class="kosong">Belum ada dokumen. Tekan <b>Dokumen baru</b> atau pilih templat.</div>'; return; }
+  el.innerHTML=list.map(f=>`<div class="item"><div class="ikf" onclick="bukaTersimpan('${f.id}')">W</div>
+    <div class="info" onclick="bukaTersimpan('${f.id}')"><div class="nama">${esc(f.nama)}</div><div class="tgl">${new Date(f.ubah).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}</div></div>
+    <button class="titik3" onclick="menuFile('${f.id}')" title="Pilihan">⋮</button></div>`).join('');
+}
+async function menuFile(id){
+  const f=await DB.ambil(id); if(!f)return;
+  bukaSheet(`<h3>${esc(f.nama)}</h3><div class="opsi" style="margin-top:10px">
+    <button id="mfBuka"><span class="ik">📖</span><b>Buka</b></button>
+    <button id="mfNama"><span class="ik">✏️</span><b>Ganti nama</b></button>
+    <button id="mfSalin"><span class="ik">📄</span><b>Buat salinan</b></button>
+    <button id="mfHapus"><span class="ik">🗑️</span><b style="color:var(--merah)">Hapus dari HP ini</b></button></div>`);
+  $('mfBuka').onclick=()=>{ tutupSheet(); bukaTersimpan(id); };
+  $('mfNama').onclick=()=>mintaNama(f.nama,async n=>{ f.nama=n; await DB.simpan(f); tampilBeranda(); });
+  $('mfSalin').onclick=async()=>{ tutupSheet(); await DB.simpan({...f,id:idBaru(),nama:f.nama+' (salinan)',ubah:Date.now()}); tampilBeranda(); toast('Salinan dibuat'); };
+  $('mfHapus').onclick=async()=>{ tutupSheet(); if(await tanya('Hapus dokumen?',`"${esc(f.nama)}" akan dihapus dari HP ini. File yang sudah disimpan ke Word/PDF tidak ikut terhapus.`,'Hapus',true)){ await DB.hapus(id); tampilBeranda(); toast('Dihapus'); } };
+}
+function mintaNama(awal,lanjut){
+  bukaSheet(`<h3>Nama dokumen</h3><input type="text" id="inNama" value="${esc(awal)}"><div class="aksi"><button onclick="tutupSheet()">Batal</button><button class="utama" id="okNama">Simpan</button></div>`);
+  const i=$('inNama'); setTimeout(()=>{i.focus();i.select()},80); i.onkeydown=e=>{ if(e.key==='Enter')$('okNama').click(); };
+  $('okNama').onclick=()=>{ const n=i.value.trim()||awal; tutupSheet(); lanjut(n); };
+}
+async function bukaTersimpan(id){ const f=await DB.ambil(id); if(!f)return; fileAktif=f; tampilEditor(false); }
+function tampilLayar(id){ document.querySelectorAll('.layar').forEach(l=>l.classList.toggle('aktif',l.id===id)); }
+async function keBeranda(dariRiwayat){
+  if(fileAktif){ await simpanSekarang(); }
+  aturMode(false); fileAktif=null; tampilLayar('beranda'); document.body.classList.add('baca'); tampilBeranda();
+  if(!dariRiwayat&&history.state&&history.state.edit)history.back();
+}
+window.addEventListener('popstate',()=>{ if($('latar').classList.contains('buka')){ tutupSheet(); history.pushState({edit:1},''); return; } if(fileAktif)keBeranda(true); });
 
-function dariWorkbook(wb){
-  const sheets=wb.SheetNames.map(n=>{
-    const ws=wb.Sheets[n], s=sheetBaru(n); const ref=ws['!ref'];
-    if(ref){ const rg=XLSX.utils.decode_range(ref);
-      for(let r=rg.s.r;r<=rg.e.r;r++)for(let c=rg.s.c;c<=rg.e.c;c++){
-        const cell=ws[XLSX.utils.encode_cell({r,c})]; if(!cell)continue; let v;
-        if(cell.f)v='='+cell.f;
-        else if(cell.t==='n'&&cell.z&&XLSX.SSF.is_date(cell.z))v=cell.w;
-        else if(cell.t==='n')v=String(cell.v);
-        else if(cell.t==='b')v=cell.v?'TRUE':'FALSE';
-        else v=cell.w??String(cell.v??'');
-        if(v!=='')s.sel[alamat(r,c)]={v};
-      }
-      s.baris=Math.max(50,rg.e.r+11); s.kolom=Math.max(10,rg.e.c+3);
-    }
-    (ws['!cols']||[]).forEach((col,i)=>{ if(col&&col.wch)s.lebar[huruf(i)]=Math.max(50,Math.min(400,Math.round(col.wch*8))); });
-    return s;
-  });
-  return {sheets:sheets.length?sheets:[sheetBaru('Sheet1')],aktif:0};
-}
-
-function tampilTab(edit){
-  $('namaTab').value=fileAktif.nama; riwayat=[]; selR=0; selC=0;
-  tampilLayar('edTab'); aturModeTab(edit); gambarSheetTab(); gambarGrid();
-}
-function aturModeTab(edit){ modeEditTab=edit; $('modeTab').textContent=edit?'✏️ Edit':'👁️ Baca'; $('modeTab').classList.toggle('on',edit); $('isiSel').readOnly=!edit; }
-function gantiModeTab(){ aturModeTab(!modeEditTab); toast(modeEditTab?'Mode Edit: ketuk sel 2x untuk mengetik':'Mode Baca: hanya melihat'); }
-$('namaTab').addEventListener('input',jadwalSimpan);
-
-function gambarSheetTab(){
-  const d=fileAktif.isi;
-  $('tabSheet').innerHTML=d.sheets.map((s,i)=>`<button class="${i===d.aktif?'on':''}" onclick="pilihSheet(${i})" ondblclick="menuSheet(${i})">${esc(s.nama)}</button>`).join('')
-    +`<button onclick="tambahSheet()">＋</button><button onclick="menuSheet(${d.aktif})" title="Atur sheet">⋯</button>`;
-}
-function pilihSheet(i){ fileAktif.isi.aktif=i; selR=0; selC=0; gambarSheetTab(); gambarGrid(); }
-function tambahSheet(){ simpanRiwayat(); const d=fileAktif.isi; d.sheets.push(sheetBaru('Sheet'+(d.sheets.length+1))); pilihSheet(d.sheets.length-1); jadwalSimpan(); }
-function menuSheet(i){
-  const s=fileAktif.isi.sheets[i];
-  bukaModal(`<h3>Atur sheet "${esc(s.nama)}"</h3><input id="nmSheet" value="${esc(s.nama)}">
-   <div class="aksi"><button class="bahaya" id="hpSheet">Hapus sheet</button><button onclick="tutupModal()">Batal</button><button class="utama" id="okSheet">Ganti nama</button></div>`);
-  $('okSheet').onclick=()=>{ s.nama=$('nmSheet').value.trim()||s.nama; tutupModal(); gambarSheetTab(); jadwalSimpan(); };
-  $('hpSheet').onclick=async()=>{ const d=fileAktif.isi; if(d.sheets.length<2){toast('Minimal harus ada 1 sheet');return}
-    tutupModal(); if(await tanya('Hapus sheet?',`Sheet "${esc(s.nama)}" dan isinya akan dihapus.`,'Hapus',true)){ simpanRiwayat(); d.sheets.splice(i,1); d.aktif=0; gambarSheetTab(); gambarGrid(); jadwalSimpan(); } };
-}
-
-/* ---- Hitung rumus ---- */
-function keAngka(v){
-  if(typeof v==='number')return v; if(v===''||v==null)return 0; if(typeof v==='boolean')return v?1:0;
-  const s=String(v).trim();
-  if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))return parseFloat(s.replace(/\./g,'').replace(',','.'));
-  if(/^-?\d+,\d+$/.test(s))return parseFloat(s.replace(',','.'));
-  if(/^-?\d*\.?\d+(e-?\d+)?%?$/i.test(s))return s.endsWith('%')?parseFloat(s)/100:parseFloat(s);
-  return NaN;
-}
-function nilaiSel(sheet,adr,tumpuk){
-  const key=sheet.nama+'!'+adr; if(key in cache)return cache[key];
-  const c=sheet.sel[adr]; if(!c||c.v===''||c.v==null)return cache[key]='';
-  const raw=String(c.v); let hasil;
-  if(raw.startsWith('=')){
-    if(tumpuk.has(key))return '#SIRKULAR!';
-    tumpuk.add(key); hasil=hitungRumus(sheet,raw.slice(1),tumpuk); tumpuk.delete(key);
-  } else { const n=keAngka(raw); hasil=isNaN(n)?raw:n; }
-  return cache[key]=hasil;
-}
-const datar=a=>a.flat(Infinity);
-const angkaSaja=a=>datar(a).filter(x=>typeof x==='number');
-function cocokKriteria(v,k){
-  const m=String(k).match(/^(<=|>=|<>|<|>|=)?(.*)$/); const op=m[1]||'=', t=m[2]; const n=keAngka(t), vn=typeof v==='number'?v:keAngka(v);
-  if(!isNaN(n)&&!isNaN(vn)){ return {'=':vn===n,'<>':vn!==n,'<':vn<n,'>':vn>n,'<=':vn<=n,'>=':vn>=n}[op]; }
-  const a=String(v).toLowerCase(), b=t.toLowerCase(); return op==='<>'?a!==b:a===b;
-}
-const FUNGSI={
-  SUM:(...a)=>angkaSaja(a).reduce((x,y)=>x+y,0),
-  AVERAGE:(...a)=>{const n=angkaSaja(a);if(!n.length)throw'#DIV/0!';return n.reduce((x,y)=>x+y,0)/n.length},
-  MIN:(...a)=>{const n=angkaSaja(a);return n.length?Math.min(...n):0}, MAX:(...a)=>{const n=angkaSaja(a);return n.length?Math.max(...n):0},
-  COUNT:(...a)=>angkaSaja(a).length, COUNTA:(...a)=>datar(a).filter(x=>x!=='').length, COUNTBLANK:(...a)=>datar(a).filter(x=>x==='').length,
-  PRODUCT:(...a)=>angkaSaja(a).reduce((x,y)=>x*y,1),
-  ROUND:(x,d=0)=>{const p=10**d;return Math.round(keAngka(x)*p)/p}, ROUNDUP:(x,d=0)=>{const p=10**d;return Math.ceil(keAngka(x)*p)/p}, ROUNDDOWN:(x,d=0)=>{const p=10**d;return Math.floor(keAngka(x)*p)/p},
-  INT:x=>Math.floor(keAngka(x)), ABS:x=>Math.abs(keAngka(x)), SQRT:x=>Math.sqrt(keAngka(x)), POWER:(x,y)=>keAngka(x)**keAngka(y), MOD:(x,y)=>keAngka(x)%keAngka(y),
-  IF:(k,a=true,b=false)=>k?a:b, AND:(...a)=>datar(a).every(Boolean), OR:(...a)=>datar(a).some(Boolean), NOT:x=>!x,
-  COUNTIF:(r,k)=>datar(r).filter(v=>cocokKriteria(v,k)).length,
-  SUMIF:(r,k,s)=>{const a=datar(r),b=s?datar(s):a;return a.reduce((t,v,i)=>t+(cocokKriteria(v,k)&&typeof b[i]==='number'?b[i]:0),0)},
-  AVERAGEIF:(r,k,s)=>{const a=datar(r),b=s?datar(s):a;const n=a.map((v,i)=>cocokKriteria(v,k)?b[i]:null).filter(x=>typeof x==='number');if(!n.length)throw'#DIV/0!';return n.reduce((x,y)=>x+y,0)/n.length},
-  RANK:(x,r,urut=0)=>{const n=angkaSaja([r]);x=keAngka(x);return 1+n.filter(v=>urut?v<x:v>x).length},
-  CONCAT:(...a)=>datar(a).join(''), CONCATENATE:(...a)=>datar(a).join(''), UPPER:x=>String(x).toUpperCase(), LOWER:x=>String(x).toLowerCase(),
-  PROPER:x=>String(x).toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()), LEN:x=>String(x).length, TRIM:x=>String(x).trim().replace(/\s+/g,' '),
-  LEFT:(x,n=1)=>String(x).slice(0,n), RIGHT:(x,n=1)=>String(x).slice(-n), MID:(x,s,n)=>String(x).substr(s-1,n),
-  TODAY:()=>new Date().toLocaleDateString('id-ID'), PI:()=>Math.PI,
-  VLOOKUP:(c,tbl,k,approx)=>{ for(const row of tbl){ if(String(row[0]).toLowerCase()===String(c).toLowerCase())return row[k-1]; } throw '#N/A'; }
+/* ---------- templat ---------- */
+const TEMPLAT={
+  kosong:{nama:'Dokumen baru',isi:'<p><br></p>'},
+  tugas:{nama:'Sampul tugas',isi:`<p style="text-align:center;margin:0;padding-top:24pt"><b><span style="font-size:16pt">TUGAS</span></b></p><p style="text-align:center;margin:0"><b><span style="font-size:16pt">NAMA MATA PELAJARAN</span></b></p><p style="text-align:center;margin:0;padding-bottom:36pt"><span style="font-size:13pt">Judul tugas ditulis di sini</span></p><p style="text-align:center;margin:0;padding-bottom:36pt"><span style="font-size:40pt">🏫</span></p><p style="text-align:center;margin:0">Disusun oleh:</p><p style="text-align:center;margin:0"><b>Nama Siswa</b></p><p style="text-align:center;margin:0;padding-bottom:48pt">Kelas … / No. Absen …</p><p style="text-align:center;margin:0"><b><span style="font-size:13pt">NAMA SEKOLAH</span></b></p><p style="text-align:center;margin:0"><b><span style="font-size:13pt">TAHUN PELAJARAN 2026/2027</span></b></p>`},
+  makalah:{nama:'Makalah',isi:`<h1 style="text-align:center">JUDUL MAKALAH</h1><h2>BAB I PENDAHULUAN</h2><h3>A. Latar Belakang</h3><p style="text-align:justify;text-indent:36pt">Tuliskan latar belakang di sini.</p><h3>B. Rumusan Masalah</h3><ol><li>Pertanyaan pertama?</li><li>Pertanyaan kedua?</li></ol><h3>C. Tujuan</h3><p style="text-align:justify;text-indent:36pt">Tuliskan tujuan di sini.</p><hr class="pisah-hal"><h2>BAB II PEMBAHASAN</h2><p style="text-align:justify;text-indent:36pt">Isi pembahasan.</p><hr class="pisah-hal"><h2>BAB III PENUTUP</h2><h3>A. Kesimpulan</h3><p style="text-align:justify;text-indent:36pt">Isi kesimpulan.</p><h3>B. Saran</h3><p style="text-align:justify;text-indent:36pt">Isi saran.</p>`,hal:{nomorPos:'bawah-tengah',nomorFmt:'{n}'}},
+  surat:{nama:'Surat',isi:`<p style="text-align:right">Jakarta, ${new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</p><p style="margin:0">Kepada Yth.</p><p style="margin:0">Bapak/Ibu …</p><p>di tempat</p><p>Dengan hormat,</p><p style="text-align:justify;text-indent:36pt">Isi surat ditulis di sini.</p><p style="text-align:justify;text-indent:36pt">Demikian surat ini kami sampaikan. Atas perhatiannya, kami ucapkan terima kasih.</p><p style="text-align:right;margin:0;padding-top:12pt">Hormat kami,</p><p style="text-align:right;margin:0;padding-top:48pt"><b><u>Nama Pengirim</u></b></p>`,hal:{nomorPos:'tidak'}},
+  catatan:{nama:'Catatan',isi:`<h2>Catatan Pelajaran</h2><p><b>Mata pelajaran:</b> …</p><p><b>Tanggal:</b> ${new Date().toLocaleDateString('id-ID')}</p><ul><li>Poin penting pertama</li><li>Poin penting kedua</li><li>Poin penting ketiga</li></ul>`,hal:{nomorPos:'tidak'}}
 };
-// alias bahasa Indonesia
-Object.assign(FUNGSI,{JUMLAH:FUNGSI.SUM,RATARATA:FUNGSI.AVERAGE,RATA:FUNGSI.AVERAGE,HITUNG:FUNGSI.COUNT,JIKA:FUNGSI.IF,PERINGKAT:FUNGSI.RANK,BULATKAN:FUNGSI.ROUND});
+function dokBaru(jenis){
+  const t=TEMPLAT[jenis]||TEMPLAT.kosong;
+  fileAktif={id:idBaru(),jenis:'doc',nama:t.nama,isi:t.isi,hal:{...(t.hal||{})},ubah:Date.now()};
+  tampilEditor(true); simpanSekarang();
+}
 
-function hitungRumus(sheet,expr,tumpuk){
+/* ---------- buka file dari HP ---------- */
+$('inBuka').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(f)bukaBerkas(f); };
+async function bukaBerkas(f){
+  if(fileAktif)await simpanSekarang();
+  let ext=f.name.includes('.')?f.name.split('.').pop().toLowerCase():''; const nama=f.name.replace(/\.[^.]+$/,'')||'Dokumen';
+  // file kiriman WhatsApp kadang tanpa akhiran yang benar: kenali dari isinya
+  if(!['docx','txt','doc'].includes(ext)){ const h=new Uint8Array(await f.slice(0,4).arrayBuffer());
+    if(h[0]===0x50&&h[1]===0x4B)ext='docx'; else if(h[0]===0xD0&&h[1]===0xCF)ext='doc'; else if((f.type||'').startsWith('text/'))ext='txt'; }
+  if(ext==='doc'){ toast('File .doc lama belum bisa dibuka. Simpan dulu sebagai .docx ya.',3500); return; }
+  if(!['docx','txt'].includes(ext)){ toast('Pilih file Word (.docx) atau teks (.txt)'); return; }
+  muat(true);
   try{
-    const ambil=a=>{ const v=nilaiSel(sheet,a.replace(/\$/g,'').toUpperCase(),tumpuk); if(typeof v==='string'&&v.startsWith('#'))throw v; return v; };
-    const rentang=(a,b)=>{ a=a.replace(/\$/g,'').toUpperCase(); b=b.replace(/\$/g,'').toUpperCase();
-      const [,c1,r1]=a.match(/([A-Z]+)(\d+)/), [,c2,r2]=b.match(/([A-Z]+)(\d+)/);
-      const rs=Math.min(+r1,+r2), re=Math.max(+r1,+r2), cs=Math.min(angkaKol(c1),angkaKol(c2)), ce=Math.max(angkaKol(c1),angkaKol(c2));
-      const out=[]; for(let r=rs;r<=re;r++){const row=[];for(let c=cs;c<=ce;c++)row.push(ambil(huruf(c)+r));out.push(row)} return out; };
-    const tok=/("(?:[^"]|"")*")|(\$?[A-Za-z]{1,3}\$?\d+\s*:\s*\$?[A-Za-z]{1,3}\$?\d+)|([A-Za-z][A-Za-z0-9.]*)\s*\(|(\$?[A-Za-z]{1,3}\$?\d+)(?![A-Za-z0-9])|(TRUE|FALSE)\b|(<>|<=|>=|=|&|\^|;|%)/gi;
-    let js='', last=0, m; const aman=/^[\s0-9.+\-*/(),<>]*$/;
-    expr=expr.trim();
-    while((m=tok.exec(expr))){
-      const sela=expr.slice(last,m.index); if(!aman.test(sela))throw '#NAMA?'; js+=sela; last=tok.lastIndex;
-      if(m[1])js+=JSON.stringify(m[1].slice(1,-1).replace(/""/g,'"'));
-      else if(m[2]){const [a,b]=m[2].split(':');js+=`R(${JSON.stringify(a.trim())},${JSON.stringify(b.trim())})`;}
-      else if(m[3]){const f=m[3].toUpperCase().replace(/\./g,''); if(!FUNGSI[f])throw '#NAMA?'; js+=`F.${f}(`;}
-      else if(m[4])js+=`C(${JSON.stringify(m[4])})`;
-      else if(m[5])js+=m[5].toLowerCase();
-      else js+={'=':'==','<>':'!=','<=':'<=','>=':'>=','&':'+""+','^':'**',';':',','%':'/100'}[m[6]];
-    }
-    const sisa=expr.slice(last); if(!aman.test(sisa))throw '#NAMA?'; js+=sisa;
-    const C=a=>{const v=ambil(a);return v===''?0:v}; const R=(a,b)=>rentang(a,b);
-    // operasi aritmetika antara teks angka tetap dihitung
-    let h=Function('C','R','F',`"use strict";return (${js||'""'});`)(C,R,FUNGSI);
-    if(Array.isArray(h))h=datar(h)[0]??'';
-    if(typeof h==='boolean')return h?'TRUE':'FALSE';
-    if(typeof h==='number'&&!isFinite(h))return '#DIV/0!';
-    return h;
-  }catch(e){ return typeof e==='string'?e:'#ERROR!'; }
-}
-function tampilanNilai(v){
-  if(typeof v==='number'){ return Math.abs(v)>=1e15?v.toExponential(4):v.toLocaleString('id-ID',{maximumFractionDigits:6}); }
-  return String(v);
+    if(ext==='docx'){
+      const ab=await f.arrayBuffer();
+      try{ const r=await bacaDocx(ab); fileAktif={id:idBaru(),jenis:'doc',nama,isi:r.html,hal:r.hal,ubah:Date.now()}; }
+      catch(err){ console.warn(err); const r=await mammoth.convertToHtml({arrayBuffer:ab},{styleMap:["u => u","strike => s"]}); fileAktif={id:idBaru(),jenis:'doc',nama,isi:r.value||'<p><br></p>',ubah:Date.now()}; toast('Sebagian format tidak terbaca',3000); }
+    } else { const t=await f.text(); fileAktif={id:idBaru(),jenis:'doc',nama,isi:t.split(/\r?\n/).map(l=>`<p>${esc(l)||'<br>'}</p>`).join(''),ubah:Date.now()}; }
+    tampilEditor(false); simpanSekarang();
+  }catch(err){ console.error(err); toast('❌ Gagal membuka file. File mungkin rusak atau terkunci.',3500); }
+  muat(false);
 }
 
-/* ---- Gambar grid ---- */
-function gambarGrid(){
-  const s=sh(); cache={}; const g=$('grid');
-  let h='<thead><tr><th class="sudut"></th>';
-  for(let c=0;c<s.kolom;c++){ const w=s.lebar[huruf(c)]||90; h+=`<th data-c="${c}" style="width:${w}px;min-width:${w}px;max-width:${w}px">${huruf(c)}</th>`; }
-  h+='</tr></thead><tbody>';
-  for(let r=0;r<s.baris;r++){ h+=`<tr><th data-r="${r}">${r+1}</th>`; for(let c=0;c<s.kolom;c++)h+=`<td data-r="${r}" data-c="${c}"></td>`; h+='</tr>'; }
-  g.innerHTML=h+'</tbody>'; isiGrid(); pilihSel(selR,selC,false);
+/* =========================================================
+   EDITOR
+   ========================================================= */
+let pilihanTampil=(()=>{ try{ return localStorage.getItem('ts_tampil'); }catch(e){ return null; } })(), modeTampil=pilihanTampil||'lembar';
+let zoom=null, skNow=1, jumlahHal=1, timerTata=null, tabAktif='huruf';
+function tampilEditor(edit){
+  $('halaman').innerHTML=fileAktif.isi||'<p><br></p>'; $('judulDok').textContent=fileAktif.nama; $('statusSimpan').textContent='';
+  tampilLayar('edit'); zoom=null; $('areaDoc').scrollTop=0;
+  // belum pernah memilih: dokumen baru di HP dibuka dengan tampilan Ponsel (nyaman mengetik), file yang dibuka dengan tampilan Halaman
+  if(!pilihanTampil)modeTampil=(edit&&innerWidth<700)?'ponsel':'lembar';
+  if(!history.state||!history.state.edit)history.pushState({edit:1},'');
+  terapkanTampilan(); aturMode(edit); infoDok();
 }
-function isiGrid(){
-  const s=sh(); cache={}; const tumpuk=new Set();
-  $('grid').querySelectorAll('td').forEach(td=>{
-    const adr=alamat(+td.dataset.r,+td.dataset.c), c=s.sel[adr];
-    if(!c){ if(td.textContent)td.textContent=''; td.removeAttribute('style'); td.classList.remove('err'); return; }
-    const v=nilaiSel(s,adr,tumpuk); td.textContent=tampilanNilai(v);
-    const err=typeof v==='string'&&v.startsWith('#'); td.classList.toggle('err',err);
-    td.style.fontWeight=c.b?'700':''; td.style.fontStyle=c.i?'italic':''; td.style.background=c.bg||'';
-    td.style.textAlign=c.al==='c'?'center':c.al==='r'?'right':c.al==='l'?'left':(typeof v==='number'?'right':'left');
-  });
+function aturMode(edit){
+  modeEdit=edit; const h=$('halaman'); h.contentEditable=edit?'true':'false';
+  document.body.classList.toggle('baca',!edit);
+  if(edit){ tabAktif=tabAktif||'huruf'; gambarTab(); gambarAlat(); setTimeout(()=>{ if(!rangeTersimpan){ h.focus(); const r=document.createRange(); r.selectNodeContents(h.firstElementChild||h); r.collapse(true); const s=getSelection(); s.removeAllRanges(); s.addRange(r); } else pulihkan(); },60); }
+  else { pilihGambar(null); if(document.activeElement)document.activeElement.blur(); try{ getSelection().removeAllRanges(); }catch(e){} rangeTersimpan=null; }
+  setTimeout(sesuaikanPanel,80);
 }
-function pilihSel(r,c,gulir=true){
-  const s=sh(); r=Math.max(0,r); c=Math.max(0,c);
-  if(r>=s.baris){s.baris=r+10;gambarGrid();} if(c>=s.kolom){s.kolom=c+3;gambarGrid();}
-  selR=r; selC=c; const g=$('grid');
-  g.querySelectorAll('.pilih,.aktif').forEach(e=>e.classList.remove('pilih','aktif'));
-  const td=g.querySelector(`td[data-r="${r}"][data-c="${c}"]`); if(td){ td.classList.add('pilih'); if(gulir)td.scrollIntoView({block:'nearest',inline:'nearest'}); }
-  g.querySelector(`thead th[data-c="${c}"]`)?.classList.add('aktif'); g.querySelector(`tbody th[data-r="${r}"]`)?.classList.add('aktif');
-  $('alamatSel').textContent=alamat(r,c); const cel=s.sel[alamat(r,c)]; $('isiSel').value=cel?cel.v:'';
-  $('tbB').classList.toggle('on',!!cel?.b); $('tbI').classList.toggle('on',!!cel?.i);
-}
-$('grid').addEventListener('click',e=>{
-  const td=e.target.closest('td'); if(!td)return; const r=+td.dataset.r,c=+td.dataset.c;
-  if(r===selR&&c===selC&&modeEditTab){ $('isiSel').focus(); return; } // ketuk 2x = mengetik
-  pilihSel(r,c,false);
-});
-let nilaiAwal=null;
-$('isiSel').addEventListener('focus',()=>{ nilaiAwal=$('isiSel').value; if(!modeEditTab)toast('Mode Baca. Tekan 👁️ Baca → ✏️ Edit untuk mengubah'); });
-$('isiSel').addEventListener('input',()=>{ if(!modeEditTab)return; tulisSel(selR,selC,$('isiSel').value,false); });
-$('isiSel').addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();selesaiIsi(1,0)} else if(e.key==='Tab'){e.preventDefault();selesaiIsi(0,1)} });
-function tulisSel(r,c,v,riw=true){
-  const s=sh(), adr=alamat(r,c);
-  if(riw)simpanRiwayat();
-  const cel=s.sel[adr]||{}; cel.v=v;
-  if(v===''&&!cel.b&&!cel.i&&!cel.bg&&!cel.al)delete s.sel[adr]; else s.sel[adr]=cel;
-  isiGrid(); jadwalSimpan();
-}
-function selesaiIsi(dr,dc){
-  if(nilaiAwal!==null&&nilaiAwal!==$('isiSel').value){ riwayat.push(snapshotDengan(nilaiAwal)); }
-  nilaiAwal=null; pilihSel(selR+dr,selC+dc); nilaiAwal=$('isiSel').value;
-}
-function snapshotDengan(lama){ const d=JSON.parse(JSON.stringify(fileAktif.isi)); const s=d.sheets[d.aktif]; const a=alamat(selR,selC); if(lama==='')delete s.sel[a]; else s.sel[a]={...(s.sel[a]||{}),v:lama}; return d; }
-function simpanRiwayat(){ riwayat.push(JSON.parse(JSON.stringify(fileAktif.isi))); if(riwayat.length>60)riwayat.shift(); }
-function tabUndo(){ if(!riwayat.length){toast('Tidak ada yang bisa dibatalkan');return} fileAktif.isi=riwayat.pop(); gambarSheetTab(); gambarGrid(); jadwalSimpan(); }
-function cekEdit(){ if(!modeEditTab){toast('Tekan 👁️ Baca → ✏️ Edit dulu');return false} return true; }
-function formatSel(k,v){
-  if(!cekEdit())return; simpanRiwayat(); const s=sh(), a=alamat(selR,selC); const c=s.sel[a]||(s.sel[a]={v:''});
-  if(k==='al')c.al=c.al===v?undefined:v; else c[k]=!c[k];
-  isiGrid(); pilihSel(selR,selC,false); jadwalSimpan();
-}
-$('warnaSel').oninput=e=>{ if(!cekEdit())return; simpanRiwayat(); const s=sh(),a=alamat(selR,selC); const c=s.sel[a]||(s.sel[a]={v:''}); c.bg=e.target.value; isiGrid(); jadwalSimpan(); };
-async function hapusIsi(){
-  if(!cekEdit())return;
-  bukaModal(`<h3>🧹 Hapus</h3><div class="pilihan">
-    <button id="h1"><span class="ik">▫️</span><span><b>Isi sel ${alamat(selR,selC)}</b></span></button>
-    <button id="h2"><span class="ik">↕️</span><span><b>Seluruh baris ${selR+1}</b><small>Baris di bawahnya naik</small></span></button>
-    <button id="h3"><span class="ik">↔️</span><span><b>Seluruh kolom ${huruf(selC)}</b><small>Kolom di kanannya bergeser</small></span></button>
-  </div><div class="aksi"><button onclick="tutupModal()">Batal</button></div>`);
-  $('h1').onclick=()=>{tutupModal(); simpanRiwayat(); delete sh().sel[alamat(selR,selC)]; isiGrid(); pilihSel(selR,selC,false); jadwalSimpan();};
-  $('h2').onclick=()=>{tutupModal(); geser('r',selR,-1);};
-  $('h3').onclick=()=>{tutupModal(); geser('c',selC,-1);};
-}
-// geser baris/kolom (hapus = -1, sisip = +1)
-function geser(arah,idx,d){
-  simpanRiwayat(); const s=sh(), baru={};
-  for(const [a,c] of Object.entries(s.sel)){ const [,col,row]=a.match(/([A-Z]+)(\d+)/); let r=+row-1, k=angkaKol(col);
-    if(arah==='r'){ if(d<0&&r===idx)continue; if(r>=idx+(d<0?1:0))r+=d; } else { if(d<0&&k===idx)continue; if(k>=idx+(d<0?1:0))k+=d; }
-    baru[alamat(r,k)]=c; }
-  s.sel=baru; if(arah==='r')s.baris+=d>0?1:0; else s.kolom+=d>0?1:0;
-  gambarGrid(); jadwalSimpan(); toast(d<0?'Dihapus':'Disisipkan');
-}
-function tambahBaris(){
-  if(!cekEdit())return;
-  bukaModal(`<h3>+ Baris</h3><div class="pilihan"><button id="b1"><span class="ik">⬆️</span><span><b>Sisipkan di atas baris ${selR+1}</b></span></button>
-   <button id="b2"><span class="ik">⏬</span><span><b>Tambah 10 baris di bawah</b></span></button></div><div class="aksi"><button onclick="tutupModal()">Batal</button></div>`);
-  $('b1').onclick=()=>{tutupModal();geser('r',selR,1)}; $('b2').onclick=()=>{tutupModal();sh().baris+=10;gambarGrid();jadwalSimpan();};
-}
-function tambahKolom(){
-  if(!cekEdit())return;
-  bukaModal(`<h3>+ Kolom</h3><div class="pilihan"><button id="k1"><span class="ik">⬅️</span><span><b>Sisipkan di kiri kolom ${huruf(selC)}</b></span></button>
-   <button id="k2"><span class="ik">⏩</span><span><b>Tambah 3 kolom di kanan</b></span></button></div><div class="aksi"><button onclick="tutupModal()">Batal</button></div>`);
-  $('k1').onclick=()=>{tutupModal();geser('c',selC,1)}; $('k2').onclick=()=>{tutupModal();sh().kolom+=3;gambarGrid();jadwalSimpan();};
-}
-function lebarKolom(d){ const s=sh(), h=huruf(selC); s.lebar[h]=Math.max(40,Math.min(500,(s.lebar[h]||90)+d)); gambarGrid(); jadwalSimpan(); }
-function autoJumlah(){
-  if(!cekEdit())return; const s=sh(); cache={}; let r=selR-1;
-  while(r>=0&&typeof nilaiSel(s,alamat(r,selC),new Set())==='number')r--;
-  if(r===selR-1){ $('isiSel').value='=SUM()'; $('isiSel').focus(); toast('Isi rentang di dalam kurung, mis. =SUM(B2:B10)',3000); return; }
-  tulisSel(selR,selC,`=SUM(${alamat(r+1,selC)}:${alamat(selR-1,selC)})`); pilihSel(selR,selC,false); toast('Σ dijumlahkan');
-}
-// salin rumus dengan alamat relatif (seperti tarik ke bawah di Excel)
-function geserRumus(raw,dr,dc){
-  if(!String(raw).startsWith('='))return raw;
-  return raw.replace(/("(?:[^"]|"")*")|(\$?)([A-Z]{1,3})(\$?)(\d+)(?![A-Za-z0-9(])/g,(m,str,d1,col,d2,row)=>{
-    if(str)return str; const c=d1?col:huruf(Math.max(0,angkaKol(col)+dc)); const r=d2?row:Math.max(1,+row+dr); return d1+c+d2+r; });
-}
-async function isiKeBawah(){
-  if(!cekEdit())return; const s=sh(), a=alamat(selR,selC), c=s.sel[a];
-  if(!c||c.v===''){toast('Pilih sel yang sudah berisi dulu');return}
-  const n=await minta('⤓ Isi ke bawah',`Salin isi/rumus ${a} ke berapa baris di bawahnya?`,'10','number'); if(!n)return;
-  const jml=Math.min(1000,Math.max(1,parseInt(n)||0)); simpanRiwayat();
-  for(let i=1;i<=jml;i++){ s.sel[alamat(selR+i,selC)]={...c,v:geserRumus(c.v,i,0)}; }
-  if(selR+jml>=s.baris)s.baris=selR+jml+5; gambarGrid(); jadwalSimpan(); toast(`Disalin ke ${jml} baris`);
-}
-function tempelData(){
-  if(!cekEdit())return;
-  bukaModal(`<h3>📋 Tempel data</h3><p>Salin (copy) data dari Excel/WPS/Google Sheets, lalu tempel di kotak ini. Data akan mulai di sel <b>${alamat(selR,selC)}</b>.</p>
-   <textarea id="tmpIsi" placeholder="Tempel di sini…"></textarea><div class="aksi"><button onclick="tutupModal()">Batal</button><button class="utama" id="tmpYa">Masukkan</button></div>`);
-  if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(t=>{if(t&&!$('tmpIsi').value)$('tmpIsi').value=t}).catch(()=>{});
-  $('tmpYa').onclick=()=>{
-    const t=$('tmpIsi').value.replace(/\r/g,'').replace(/\n$/,''); if(!t){toast('Kotak masih kosong');return}
-    simpanRiwayat(); const s=sh(); const baris=t.split('\n'); const pisah=baris[0].includes('\t')?'\t':(baris[0].includes(';')?';':'\t');
-    baris.forEach((l,i)=>l.split(pisah).forEach((v,j)=>{ const a=alamat(selR+i,selC+j); v=v.trim(); if(v==='')delete s.sel[a]; else s.sel[a]={...(s.sel[a]||{}),v}; }));
-    s.baris=Math.max(s.baris,selR+baris.length+5); s.kolom=Math.max(s.kolom,selC+Math.max(...baris.map(l=>l.split(pisah).length))+1);
-    tutupModal(); gambarGrid(); jadwalSimpan(); toast(`${baris.length} baris ditempel`);
-  };
-}
-function bantuanRumus(){
-  const d=[['=SUM(A1:A10)','Jumlah'],['=AVERAGE(B2:B30)','Rata-rata'],['=MAX(B2:B30) / =MIN(...)','Nilai tertinggi / terendah'],['=COUNT(B2:B30)','Banyak angka'],
-   ['=ROUND(C2;1)','Bulatkan 1 desimal'],['=IF(C2>=75;"Tuntas";"Belum")','Kondisi'],['=RANK(C2;$C$2:$C$30)','Peringkat'],['=COUNTIF(D2:D30;"Tuntas")','Hitung yang cocok'],
-   ['=SUMIF(A2:A9;"Lunas";B2:B9)','Jumlah bersyarat'],['=A1&" "&B1','Gabung teks'],['=VLOOKUP("Budi";A2:C30;3)','Cari di tabel']];
-  bukaModal(`<h3>ƒx Rumus yang bisa dipakai</h3><p>Pemisah boleh <b>;</b> atau <b>,</b>. Tanda <b>$</b> mengunci alamat saat "Isi ke bawah". Bisa juga JUMLAH, RATARATA, JIKA, PERINGKAT.</p>
-   <div style="font-size:14px">${d.map(x=>`<div style="padding:7px 0;border-bottom:1px solid #eee"><code style="color:#118a4e">${esc(x[0])}</code><br><small style="color:#6b7487">${x[1]}</small></div>`).join('')}</div>
-   <div class="aksi"><button class="utama" onclick="tutupModal()">Mengerti</button></div>`);
+function gantiNama(){ if(!fileAktif)return; mintaNama(fileAktif.nama,n=>{ fileAktif.nama=n; $('judulDok').textContent=n; jadwalSimpan(); }); }
+function infoDok(){
+  const c=$('halaman').cloneNode(true); c.querySelectorAll('.ti-titik').forEach(x=>x.remove());
+  const t=c.textContent.trim(), n=t?t.split(/\s+/).length:0;
+  $('infoBaca').textContent=(modeTampil==='lembar'?`${jumlahHal} halaman · `:'')+`${n} kata`;
+  return {kata:n,huruf:t.length};
 }
 
-/* ---- Simpan tabel ---- */
-function menuSimpanTab(){ simpanSekarang(); menuSimpan('tab'); }
-function batasData(s){ let mr=-1,mc=-1; for(const a of Object.keys(s.sel)){ if(s.sel[a].v==='')continue; const [,c,r]=a.match(/([A-Z]+)(\d+)/); mr=Math.max(mr,+r-1); mc=Math.max(mc,angkaKol(c)); } return [mr,mc]; }
-function keWorkbook(){
-  const wb=XLSX.utils.book_new(); cache={};
-  fileAktif.isi.sheets.forEach(s=>{
-    const ws={}; const [mr,mc]=batasData(s);
-    for(const [a,c] of Object.entries(s.sel)){
-      if(c.v===''||c.v==null)continue; const raw=String(c.v);
-      if(raw.startsWith('=')){ const v=nilaiSel(s,a,new Set()); const cel={f:raw.slice(1).replace(/("(?:[^"]|"")*")|;/g,(m,str)=>str||',')}; if(typeof v==='number'){cel.t='n';cel.v=v}else{cel.t='s';cel.v=String(v)} ws[a]=cel; }
-      else { const n=keAngka(raw); ws[a]=isNaN(n)?{t:'s',v:raw}:{t:'n',v:n}; }
-    }
-    ws['!ref']=XLSX.utils.encode_range({s:{r:0,c:0},e:{r:Math.max(0,mr),c:Math.max(0,mc)}});
-    ws['!cols']=Array.from({length:Math.max(1,mc+1)},(_,i)=>({wch:Math.round((s.lebar[huruf(i)]||90)/8)}));
-    XLSX.utils.book_append_sheet(wb,ws,(s.nama||'Sheet').slice(0,31).replace(/[\\/?*[\]:]/g,''));
-  });
-  return wb;
+/* ---- tampilan Halaman / Ponsel ---- */
+function terapkanTampilan(){
+  if(!fileAktif)return; const ad=$('areaDoc'), h=$('halaman'), k=$('kertas'), bg=$('bingkai'); ad.className=modeTampil;
+  if(modeTampil==='ponsel'){ bersihkanGeser(h); k.style.cssText=''; bg.style.cssText=''; $('lapis').innerHTML=''; h.style.cssText=gayaDasar(hal()); infoDok(); return; }
+  tataLembar();
 }
-function simpanXlsx(){
-  const b=mauBagi(); tutupModal();
-  try{ const out=XLSX.write(keWorkbook(),{bookType:'xlsx',type:'array'}); kirimFile(new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),namaAman($('namaTab').value)+'.xlsx',b); }
-  catch(e){ console.error(e); toast('❌ Gagal membuat .xlsx'); }
+function tataLembar(){
+  if(!fileAktif||modeTampil!=='lembar')return;
+  const H=hal(), U=ukurHal(H), h=$('halaman'), k=$('kertas');
+  k.style.width=U.W+'px'; h.style.cssText=`padding:${U.mt}px ${U.mr}px ${U.mb}px ${U.ml}px;min-height:${U.PH}px;${gayaDasar(H)}`;
+  const N=paginasi(h,{PH:U.PH,GAP:JARAK,mt:U.mt,mb:U.mb}); jumlahHal=N;
+  const total=N*U.PH+(N-1)*JARAK; h.style.minHeight=total+'px';
+  let lap=''; for(let i=0;i<N;i++){ const y=i*(U.PH+JARAK); lap+=`<div class="lembar-kertas" style="top:${y}px;height:${U.PH}px">${htmlHF(H,i,N,U)}</div>`;
+    if(i<N-1)lap+=`<div class="label-hal" style="top:${y+U.PH+2}px">— ${i+2} —</div>`; }
+  $('lapis').innerHTML=lap;
+  const cw=$('areaDoc').clientWidth, pasHal=Math.min(1,(cw-16)/U.W), pasTeks=(cw-12)/(U.W-U.ml-U.mr+24);
+  const otomatis=zoom===null, sk=otomatis?(cw<700?Math.max(pasHal,pasTeks):pasHal):zoom==='teks'?pasTeks:pasHal*zoom; skNow=sk;
+  k.style.transform=`scale(${sk})`; $('bingkai').style.cssText=`width:${U.W*sk}px;height:${total*sk}px`;
+  if((otomatis&&cw<700)||zoom==='teks'){ if(!tataLembar._geser){ tataLembar._geser=1; requestAnimationFrame(()=>{ $('areaDoc').scrollLeft=Math.max(0,(U.ml-12)*sk); tataLembar._geser=0; }); } }
+  infoDok();
 }
-function simpanCsv(){
-  const b=mauBagi(); tutupModal(); const s=sh(); cache={}; const [mr,mc]=batasData(s); const rows=[];
-  for(let r=0;r<=mr;r++){ const row=[]; for(let c=0;c<=mc;c++){ let v=nilaiSel(s,alamat(r,c),new Set()); v=String(v); row.push(/[",;\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v); } rows.push(row.join(';')); }
-  kirimFile(new Blob(['﻿'+rows.join('\n')],{type:'text/csv'}),namaAman($('namaTab').value)+'.csv',b);
+function jadwalTata(){ if(modeTampil!=='lembar')return; clearTimeout(timerTata); timerTata=setTimeout(tataLembar,300); }
+window.addEventListener('resize',()=>{ jadwalTata(); sesuaikanPanel(); });
+try{ document.fonts.addEventListener('loadingdone',()=>{ cacheTinggiHF={}; jadwalTata(); }); }catch(e){}
+$('halaman').addEventListener('load',jadwalTata,true);
+function gantiTampilan(m){ modeTampil=m; pilihanTampil=m; try{localStorage.setItem('ts_tampil',m)}catch(e){} zoom=null; terapkanTampilan(); gambarAlat();
+  toast(m==='lembar'?'Tampilan Halaman: seperti kertas asli & hasil PDF':'Tampilan Ponsel: huruf besar, nyaman dibaca & diketik',2600); }
+function ubahZoom(f){ if(modeTampil!=='lembar'){ gantiTampilan('lembar'); return; }
+  const U=ukurHal(hal()), pasHal=Math.min(1,($('areaDoc').clientWidth-16)/U.W);
+  if(f==='teks'||f==='hal'){ zoom=f==='teks'?'teks':1; } else zoom=Math.max(1,Math.min(4,+(skNow*f/pasHal).toFixed(2)));
+  tataLembar(); if(f==='hal')$('areaDoc').scrollLeft=0; gambarAlat(); }
+
+/* ---- pilihan teks: disimpan supaya tombol tidak menghilangkan kursor ---- */
+let rangeTersimpan=null;
+document.addEventListener('selectionchange',()=>{ const s=getSelection(); if(s.rangeCount&&$('halaman').contains(s.anchorNode)){ rangeTersimpan=s.getRangeAt(0).cloneRange(); jadwalStatus(); } });
+function pulihkan(){ const h=$('halaman'); if(document.activeElement!==h)h.focus({preventScroll:true}); if(rangeTersimpan){ const s=getSelection(); s.removeAllRanges(); s.addRange(rangeTersimpan); } }
+function cmd(c,v=null){ if(!modeEdit)return; pulihkan(); try{document.execCommand('styleWithCSS',false,false)}catch(e){} document.execCommand(c,false,v); sesudahUbah(); }
+function sesudahUbah(){ jadwalSimpan(); jadwalTata(); jadwalStatus(); }
+$('halaman').addEventListener('input',sesudahUbah);
+function urungkan(){ if(!modeEdit){ aturMode(true); } pulihkan(); document.execCommand('undo'); sesudahUbah(); }
+function ulangi(){ pulihkan(); document.execCommand('redo'); sesudahUbah(); }
+
+/* ---- elemen di posisi kursor ---- */
+function elKursor(){ const r=rangeTersimpan; if(!r)return null; let n=r.startContainer; if(n.nodeType===3)n=n.parentNode; return $('halaman').contains(n)?n:null; }
+const BLOK_SEL='p,h1,h2,h3,h4,li,div:not(#halaman),blockquote';
+function blokTerpilih(){
+  const h=$('halaman'), r=rangeTersimpan; if(!r)return [];
+  const semua=[...h.querySelectorAll('p,h1,h2,h3,h4,li')].filter(b=>r.intersectsNode(b)&&!b.querySelector('p,h1,h2,h3,h4,li'));
+  if(semua.length)return semua; const e=elKursor(); const b=e&&e.closest('p,h1,h2,h3,h4,li'); return b?[b]:[];
 }
-function htmlTabelUntukPdf(){
-  const s=sh(); cache={}; const [mr,mc]=batasData(s); let lebar=0;
-  let h=`<div style="font-family:Arial,sans-serif;color:#000;background:#fff"><h3 style="margin:0 0 8px">${esc($('namaTab').value)} – ${esc(s.nama)}</h3><table style="border-collapse:collapse;font-size:11px">`;
-  for(let r=0;r<=mr;r++){ h+='<tr>'; for(let c=0;c<=mc;c++){ const a=alamat(r,c), cel=s.sel[a]||{}, v=nilaiSel(s,a,new Set()); const w=s.lebar[huruf(c)]||90; if(r===0)lebar+=w;
-    h+=`<td style="border:1px solid #999;padding:3px 5px;width:${w}px;${cel.b?'font-weight:700;':''}${cel.i?'font-style:italic;':''}${cel.bg?'background:'+cel.bg+';':''}text-align:${cel.al==='c'?'center':cel.al==='r'?'right':typeof v==='number'?'right':'left'}">${esc(tampilanNilai(v))}</td>`; } h+='</tr>'; }
-  h+='</table></div>'; const el=document.createElement('div'); el.innerHTML=h; el.style.width=Math.max(700,lebar)+'px';
-  return {el,lebar};
+function kursorKe(el){ const r=document.createRange(); r.selectNodeContents(el); r.collapse(true); const s=getSelection(); s.removeAllRanges(); s.addRange(r); rangeTersimpan=r.cloneRange(); }
+function selTabel(){ const e=elKursor(); return e?e.closest('td,th'):null; }
+
+/* ---- status tombol (tebal aktif, rata, ukuran) ---- */
+let timerStatus=null;
+function jadwalStatus(){ clearTimeout(timerStatus); timerStatus=setTimeout(perbaruiStatus,120); }
+function perbaruiStatus(){
+  if(!modeEdit)return;
+  const dalamTabel=!!selTabel();
+  if(dalamTabel!==!!document.querySelector('#tab [data-t="tabel"]')){ if(!dalamTabel&&tabAktif==='tabel')tabAktif='huruf'; if(dalamTabel&&!gambarDipilih)tabAktif='tabel'; gambarTab(); gambarAlat(); return; }
+  document.querySelectorAll('#alat [data-q]').forEach(b=>{ let on=false; try{ on=document.queryCommandState(b.dataset.q); }catch(e){} b.classList.toggle('on',on); });
+  const u=$('nilaiUkuran'); if(u)u.textContent=ukuranSaatIni();
+}
+function ukuranSaatIni(){ const e=elKursor(); if(!e)return '–'; const pt=parseFloat(getComputedStyle(e).fontSize)*0.75; return String(Math.round(pt*2)/2).replace('.',','); }
+
+/* =========================================================
+   PANEL PERINTAH
+   ========================================================= */
+const TAB=[['huruf','Aa Huruf'],['paragraf','¶ Paragraf'],['sisip','＋ Sisipkan'],['tabel','▦ Tabel'],['gambar','🖼 Gambar'],['halaman','📄 Halaman'],['lihat','👁 Lihat']];
+function gambarTab(){
+  const ctxTabel=!!selTabel(), ctxGbr=!!gambarDipilih;
+  if((tabAktif==='tabel'&&!ctxTabel)||(tabAktif==='gambar'&&!ctxGbr))tabAktif='huruf';
+  $('tab').innerHTML='<div id="tabGulir">'+TAB.filter(([k])=>(k!=='tabel'||ctxTabel)&&(k!=='gambar'||ctxGbr)).map(([k,l])=>`<button data-t="${k}" class="${k===tabAktif?'on':''} ${k==='tabel'||k==='gambar'?'ctx':''}">${l}</button>`).join('')+`</div><button class="selesai" data-t="selesai">✓ Selesai</button>`;
+  const akt=$('tab').querySelector('button.on'); if(akt)akt.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+$('tab').addEventListener('pointerdown',e=>e.preventDefault());
+$('tab').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return; if(b.dataset.t==='selesai'){ aturMode(false); return; } tabAktif=b.dataset.t; gambarTab(); gambarAlat(); });
+$('alat').addEventListener('pointerdown',e=>{ if(e.target.closest('button'))e.preventDefault(); });
+const tb=(ik,aksi,judul,ext='')=>`<button class="tb ${ext}" onclick="${aksi}" title="${judul}">${ik}</button>`;
+const pisah='<span class="pemisah"></span>';
+function gambarAlat(){
+  let h='';
+  if(tabAktif==='huruf') h=
+    `<div class="ukur"><button onclick="ubahUkuran(-1)" title="Perkecil huruf">A−</button><span id="nilaiUkuran" onclick="pilihUkuran()">${ukuranSaatIni()}</span><button onclick="ubahUkuran(1)" title="Perbesar huruf">A+</button></div>`+
+    tb('<b>B</b>',"cmd('bold')",'Tebal')+tb('<i>I</i>',"cmd('italic')",'Miring')+tb('<u>U</u>',"cmd('underline')",'Garis bawah')+tb('<s>S</s>',"cmd('strikeThrough')",'Coret')+pisah+
+    tb('<span style="border-bottom:4px solid #d23b3b;font-weight:800;line-height:1">A</span>',"pilihWarna('huruf')",'Warna huruf')+
+    tb('<span style="background:#fff176;padding:0 4px;font-weight:800">ab</span>',"pilihWarna('stabilo')",'Stabilo')+
+    tb('Huruf ▾',"pilihFont()",'Jenis huruf','lebar')+pisah+
+    tb('x²',"cmd('superscript')",'Pangkat')+tb('x₂',"cmd('subscript')",'Indeks bawah')+tb('Aa',"ubahKapital()",'Huruf besar/kecil','lebar')+tb('🧽',"cmd('removeFormat')",'Hapus format');
+  else if(tabAktif==='paragraf') h=
+    tb('⇤',"cmd('justifyLeft')",'Rata kiri')+tb('☰',"cmd('justifyCenter')",'Tengah')+tb('⇥',"cmd('justifyRight')",'Rata kanan')+tb('▤',"cmd('justifyFull')",'Rata kiri-kanan')+pisah+
+    tb('•≡',"cmd('insertUnorderedList')",'Poin')+tb('1≡',"cmd('insertOrderedList')",'Penomoran')+tb('⇠',"indentasi(-1)",'Kurangi indentasi')+tb('⇢',"indentasi(1)",'Tambah indentasi')+pisah+
+    tb('Gaya ▾',"pilihGaya()",'Gaya paragraf (judul)','lebar')+tb('↕ Spasi',"pilihSpasi()",'Spasi baris & paragraf','lebar')+tb('⇥¶',"indenBarisPertama()",'Menjorok baris pertama','lebar');
+  else if(tabAktif==='sisip') h=
+    tb('🖼 Gambar',"$('inGambar').click()",'Gambar','lebar')+tb('▦ Tabel',"pilihTabel()",'Tabel','lebar')+tb('⤓ Hal. baru',"halamanBaru()",'Mulai halaman baru','lebar')+
+    tb('🔢 No. halaman',"aturHF()",'Nomor halaman, header & footer','lebar')+tb('📅 Tanggal',"sisipTanggal()",'Tanggal hari ini','lebar')+tb('Ω Simbol',"pilihSimbol()",'Simbol','lebar')+tb('— Garis',"sisipGaris()",'Garis pemisah','lebar');
+  else if(tabAktif==='tabel') h=
+    tb('＋ Kolom kanan',"opsTabel('kolomKanan')",'Tambah kolom di kanan','lebar')+tb('＋ Kolom kiri',"opsTabel('kolomKiri')",'Tambah kolom di kiri','lebar')+tb('＋ Baris bawah',"opsTabel('barisBawah')",'Tambah baris di bawah','lebar')+tb('＋ Baris atas',"opsTabel('barisAtas')",'Tambah baris di atas','lebar')+pisah+
+    tb('－ Baris',"opsTabel('hapusBaris')",'Hapus baris','lebar')+tb('－ Kolom',"opsTabel('hapusKolom')",'Hapus kolom','lebar')+tb('⇔ Gabung',"opsTabel('gabung')",'Gabung dengan sel kanan','lebar')+pisah+
+    tb('🎨',"pilihWarna('sel')",'Warna sel')+tb('▦ Garis',"opsTabel('garis')",'Garis tabel tampil/sembunyi','lebar')+tb('↔ Rata',"opsTabel('ratakan')",'Samakan lebar kolom','lebar')+tb('🗑 Tabel',"opsTabel('hapus')",'Hapus tabel','lebar');
+  else if(tabAktif==='gambar') h=
+    tb('25%',"ukurGambar(25)",'Lebar 25%','lebar')+tb('50%',"ukurGambar(50)",'Lebar 50%','lebar')+tb('75%',"ukurGambar(75)",'Lebar 75%','lebar')+tb('100%',"ukurGambar(100)",'Selebar halaman','lebar')+tb('−',"ukurGambar('-')",'Perkecil')+tb('+',"ukurGambar('+')",'Perbesar')+pisah+
+    tb('⇤',"rataGambar('left')",'Kiri')+tb('☰',"rataGambar('center')",'Tengah')+tb('⇥',"rataGambar('right')",'Kanan')+pisah+tb('↻',"putarGambar()",'Putar 90°')+tb('🗑',"hapusGambar()",'Hapus gambar');
+  else if(tabAktif==='halaman'){ const H=hal(); const mg=namaMargin(H); h=
+    tb(`📄 ${H.kertas==='Kustom'?'Kertas file':H.kertas}`,"pilihKertas()",'Ukuran kertas','lebar')+tb(H.orient==='landscape'?'▭ Mendatar':'▯ Tegak',"pilihArah()",'Arah kertas','lebar')+
+    tb(`⬚ Margin: ${mg}`,"pilihMargin()",'Margin','lebar')+tb('🔢 No. halaman',"aturHF()",'Nomor halaman','lebar')+tb('▤ Header & Footer',"aturHF()",'Header & footer','lebar')+tb(`🔤 ${H.font} ${String(H.ukuran).replace('.',',')}`,"pilihFontDasar()",'Huruf dasar dokumen','lebar')+tb('⤓ Hal. baru',"halamanBaru()",'Mulai halaman baru','lebar'); }
+  else if(tabAktif==='lihat') h=
+    tb('📄 Halaman',"gantiTampilan('lembar')",'Tampilan halaman (seperti kertas)','lebar'+(modeTampil==='lembar'?' on':''))+tb('📱 Ponsel',"gantiTampilan('ponsel')",'Tampilan ponsel (huruf besar)','lebar'+(modeTampil==='ponsel'?' on':''))+pisah+
+    tb('🔍−',"ubahZoom(1/1.25)",'Perkecil tampilan')+tb('🔍＋',"ubahZoom(1.25)",'Perbesar tampilan')+tb('↔ Pas teks',"ubahZoom('teks')",'Lebar tulisan memenuhi layar','lebar')+tb('▢ 1 halaman',"ubahZoom('hal')",'Satu halaman penuh terlihat','lebar')+pisah+tb('🔎 Cari',"cariGanti()",'Cari & ganti','lebar')+tb('ℹ️ Info',"infoJumlah()",'Jumlah kata','lebar');
+  $('alat').innerHTML=h;
+  // tombol status
+  const peta={'Tebal':'bold','Miring':'italic','Garis bawah':'underline','Coret':'strikeThrough','Rata kiri':'justifyLeft','Tengah':'justifyCenter','Rata kanan':'justifyRight','Rata kiri-kanan':'justifyFull','Poin':'insertUnorderedList','Penomoran':'insertOrderedList','Pangkat':'superscript','Indeks bawah':'subscript'};
+  if(tabAktif==='huruf'||tabAktif==='paragraf')$('alat').querySelectorAll('.tb').forEach(b=>{ if(peta[b.title])b.dataset.q=peta[b.title]; });
+  $('alat').scrollLeft=0; perbaruiStatus(); setTimeout(sesuaikanPanel,30);
 }
 
-/* ---------- Mulai ---------- */
-window.addEventListener('beforeunload',()=>{ simpanSekarang(); });
-document.addEventListener('visibilitychange',()=>{ if(document.hidden)simpanSekarang(); });
-/* ---------- Aplikasi di HP (offline + ikon) ---------- */
+/* ---- panel selalu di atas keyboard ---- */
+function sesuaikanPanel(){
+  const p=$('panel'), vv=window.visualViewport; let bawah=0;
+  if(vv){ bawah=Math.max(0,window.innerHeight-vv.height-vv.offsetTop); }
+  p.style.bottom=bawah+'px';
+  $('areaDoc').style.paddingBottom=modeEdit?(p.offsetHeight+bawah+24)+'px':'';
+}
+if(window.visualViewport){ visualViewport.addEventListener('resize',sesuaikanPanel); visualViewport.addEventListener('scroll',sesuaikanPanel); }
+// jaga kursor tetap terlihat di atas panel
+$('halaman').addEventListener('input',()=>{ const s=getSelection(); if(!s.rangeCount)return; const r=s.getRangeAt(0).getBoundingClientRect(); const batas=$('panel').getBoundingClientRect().top-16; if(r.bottom>batas&&r.bottom>0)$('areaDoc').scrollBy({top:r.bottom-batas+40}); });
+
+/* =========================================================
+   PERINTAH: HURUF
+   ========================================================= */
+const DAFTAR_UKURAN=[8,9,10,10.5,11,12,14,16,18,20,22,24,26,28,36,48,72];
+function setUkuran(pt){
+  pulihkan(); const s=getSelection();
+  if(s.isCollapsed){ // tanpa blok: ukuran baru untuk tulisan berikutnya
+    const r=s.getRangeAt(0); let e=r.startContainer; if(e.nodeType===3)e=e.parentNode;
+    if(e.tagName==='SPAN'&&e.dataset.ketik){ e.style.fontSize=pt+'pt'; }
+    else { const sp=document.createElement('span'); sp.style.fontSize=pt+'pt'; sp.dataset.ketik='1'; sp.textContent='\u200B'; r.insertNode(sp); const r2=document.createRange(); r2.setStart(sp.firstChild,1); r2.collapse(true); s.removeAllRanges(); s.addRange(r2); rangeTersimpan=r2.cloneRange(); }
+  } else {
+    document.execCommand('styleWithCSS',false,false); document.execCommand('fontSize',false,'7');
+    $('halaman').querySelectorAll('font[size="7"]').forEach(f=>{ const sp=document.createElement('span'); sp.style.fontSize=pt+'pt'; while(f.firstChild)sp.appendChild(f.firstChild); f.replaceWith(sp); sp.querySelectorAll('span[style*="font-size"]').forEach(x=>x.style.fontSize=''); });
+  }
+  sesudahUbah(); setTimeout(()=>{ const u=$('nilaiUkuran'); if(u)u.textContent=ukuranSaatIni(); },50);
+}
+function ubahUkuran(arah){ const now=parseFloat(String(ukuranSaatIni()).replace(',','.'))||12; let i=DAFTAR_UKURAN.findIndex(x=>x>=now-0.01); if(i<0)i=DAFTAR_UKURAN.length-1;
+  const n=arah>0?(DAFTAR_UKURAN[i]>now+0.01?DAFTAR_UKURAN[i]:DAFTAR_UKURAN[Math.min(i+1,DAFTAR_UKURAN.length-1)]):DAFTAR_UKURAN[Math.max(0,(DAFTAR_UKURAN[i]>now+0.01?i:i)-1)]; setUkuran(n); }
+function pilihUkuran(){ const now=ukuranSaatIni();
+  bukaSheet(`<h3>Ukuran huruf</h3><p class="ket">Blok teks dulu untuk mengubah sebagian, atau langsung pilih untuk satu paragraf.</p><div class="chip">${DAFTAR_UKURAN.map(u=>`<button class="${String(u).replace('.',',')===now?'on':''}" data-u="${u}">${String(u).replace('.',',')}</button>`).join('')}</div>`);
+  $('sheet').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{ tutupSheet(); setUkuran(+b.dataset.u); }); }
+const FONT=['Calibri','Times New Roman','Arial','Cambria','Comic Sans MS','Georgia','Courier New','Bookman Old Style','Verdana','Tahoma'];
+function pilihFont(){ bukaSheet(`<h3>Jenis huruf</h3><div class="opsi" style="margin-top:10px">${FONT.map(f=>`<button data-f="${f}" style="font-family:${stackFont(f)}"><span style="font-size:17px">${f}</span><span class="cek">✓</span></button>`).join('')}</div>`);
+  $('sheet').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ tutupSheet(); pulihkan(); const s=getSelection(); if(s.isCollapsed)blokTerpilih().forEach(x=>x.style.fontFamily=stackFont(b.dataset.f)); else document.execCommand('fontName',false,stackFont(b.dataset.f)); sesudahUbah(); }); }
+const WARNA=['#000000','#434343','#7f7f7f','#ffffff','#c00000','#ff0000','#ffc000','#ffff00','#92d050','#00b050','#00b0f0','#0070c0','#002060','#7030a0','#e91e63','#8b4513'];
+const STABILO=['#ffff00','#00ff00','#00ffff','#ff00ff','#ffc000','#ff9999','#bdd7ee','#d9d9d9'];
+function pilihWarna(jenis){
+  const daftar=jenis==='stabilo'?STABILO:WARNA, judul={huruf:'Warna huruf',stabilo:'Stabilo (sorot)',sel:'Warna sel tabel'}[jenis];
+  bukaSheet(`<h3>${judul}</h3><div class="palet" style="margin:12px 0">${daftar.map(w=>`<button data-w="${w}" style="background:${w}" title="${w}"></button>`).join('')}</div>
+    <div class="aksi" style="justify-content:space-between"><button id="wHapus">${jenis==='huruf'?'Otomatis (hitam)':'Tanpa warna'}</button><label class="tb lebar" style="position:relative">🎨 Warna lain<input type="color" id="wLain" style="position:absolute;inset:0;opacity:0"></label></div>`);
+  const pakai=w=>{ tutupSheet(); pulihkan();
+    if(jenis==='huruf')document.execCommand('foreColor',false,w||'#000000');
+    else if(jenis==='stabilo'){ document.execCommand('styleWithCSS',false,true); document.execCommand('hiliteColor',false,w||'transparent'); document.execCommand('styleWithCSS',false,false); }
+    else { const td=selTabel(); if(td)td.style.backgroundColor=w||''; }
+    sesudahUbah(); };
+  $('sheet').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>pakai(b.dataset.w)); $('wHapus').onclick=()=>pakai(''); $('wLain').onchange=e=>pakai(e.target.value);
+}
+function ubahKapital(){ pulihkan(); const s=getSelection(); if(s.isCollapsed){ toast('Blok dulu teks yang mau diubah'); return; }
+  const t=s.toString(); const baru=t===t.toUpperCase()?t.toLowerCase().replace(/(^|[.!?]\s+|\n)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()):t.toUpperCase();
+  document.execCommand('insertText',false,baru); sesudahUbah(); }
+
+/* =========================================================
+   PERINTAH: PARAGRAF
+   ========================================================= */
+function indentasi(arah){ pulihkan(); const bl=blokTerpilih();
+  if(bl.some(b=>b.tagName==='LI')){ document.execCommand(arah>0?'indent':'outdent'); sesudahUbah(); return; }
+  bl.forEach(b=>{ const now=(parseFloat(b.style.marginLeft)||0); const v=Math.max(0,now+arah*36); b.style.marginLeft=v?v+'pt':''; }); sesudahUbah(); }
+function indenBarisPertama(){ pulihkan(); blokTerpilih().forEach(b=>{ b.style.textIndent=parseFloat(b.style.textIndent)>0?'':'36pt'; }); sesudahUbah(); }
+function pilihGaya(){
+  const G=[['P','Normal','font-size:15px'],['H1','Judul 1','font-size:22px;font-weight:700'],['H2','Judul 2','font-size:19px;font-weight:700'],['H3','Judul 3','font-size:16px;font-weight:700']];
+  bukaSheet(`<h3>Gaya paragraf</h3><div class="opsi" style="margin-top:10px">${G.map(([t,n,c])=>`<button data-g="${t}"><span style="${c}">${n}</span></button>`).join('')}</div>`);
+  $('sheet').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ tutupSheet(); cmd('formatBlock',b.dataset.g); });
+}
+function pilihSpasi(){
+  const bl=blokTerpilih(); const b0=bl[0]; const f=b0?getComputedStyle(b0).fontFamily:'';
+  const lhNow=b0?(b0.style.lineHeight||''):'';
+  const S=[[1,'1,0'],[1.15,'1,15'],[1.5,'1,5'],[2,'2,0'],[2.5,'2,5'],[3,'3,0']];
+  bukaSheet(`<h3>Spasi</h3><label class="l">Spasi antarbaris</label><div class="chip" id="spB">${S.map(([v,l])=>`<button data-v="${v}" class="${lhNow&&Math.abs(parseFloat(lhNow)/fSpasi(f)-v)<0.03?'on':''}">${l}</button>`).join('')}</div>
+    <label class="l">Jarak setelah paragraf</label><div class="chip" id="spP"><button data-p="0">Tidak ada</button><button data-p="6">Kecil (6 pt)</button><button data-p="10">Sedang (10 pt)</button><button data-p="18">Besar (18 pt)</button></div>
+    <div class="aksi"><button class="utama" onclick="tutupSheet()">Selesai</button></div>`);
+  $('spB').querySelectorAll('button').forEach(b=>b.onclick=()=>{ pulihkan(); blokTerpilih().forEach(x=>x.style.lineHeight=(+b.dataset.v*fSpasi(getComputedStyle(x).fontFamily)).toFixed(3)); $('spB').querySelectorAll('button').forEach(z=>z.classList.toggle('on',z===b)); sesudahUbah(); });
+  $('spP').querySelectorAll('button').forEach(b=>b.onclick=()=>{ pulihkan(); blokTerpilih().forEach(x=>{ x.style.marginTop='0'; x.style.marginBottom='0'; x.style.paddingBottom=b.dataset.p+'pt'; }); $('spP').querySelectorAll('button').forEach(z=>z.classList.toggle('on',z===b)); sesudahUbah(); });
+}
+
+/* =========================================================
+   PERINTAH: SISIPKAN
+   ========================================================= */
+function halamanBaru(){ cmd('insertHTML','<hr class="pisah-hal"><p><br></p>'); toast('Bagian berikutnya mulai di halaman baru'); }
+function sisipTanggal(){ cmd('insertText',new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})); }
+function sisipGaris(){ cmd('insertHTML','<p style="border-bottom:1.5pt solid #000;margin:0;padding-bottom:1pt;line-height:1"><br></p><p><br></p>'); }
+function pilihSimbol(){
+  const S='✓✔✗✘☐☑•◦▪→←↑↓⇒°±×÷≠≈≤≥√∞½¼¾²³πΩαβΔ∑€£¥©®™§¶…–—«»“”★☆♥☺'.split('');
+  bukaSheet(`<h3>Simbol</h3><div class="simbol" style="margin-top:10px">${S.map(s=>`<button data-s="${s}">${s}</button>`).join('')}</div>`);
+  $('sheet').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ tutupSheet(); cmd('insertText',b.dataset.s); });
+}
+function pilihTabel(){
+  let br=3,kl=3;
+  bukaSheet(`<h3>Sisipkan tabel</h3><p class="ket">Ketuk kotak untuk memilih jumlah baris × kolom</p><div class="grid-tabel" id="gT"></div><p style="text-align:center;font-weight:700" id="gInfo"></p>
+    <div class="aksi"><button onclick="tutupSheet()">Batal</button><button class="utama" id="gOk">Sisipkan</button></div>`);
+  const gambar=()=>{ $('gT').innerHTML=Array.from({length:48},(_,i)=>{const r=Math.floor(i/6)+1,c=i%6+1;return `<span data-r="${r}" data-c="${c}" class="${r<=br&&c<=kl?'on':''}"></span>`}).join(''); $('gInfo').textContent=`${br} baris × ${kl} kolom`; };
+  gambar(); $('gT').onclick=e=>{ const s=e.target.closest('span'); if(!s)return; br=+s.dataset.r; kl=+s.dataset.c; gambar(); };
+  $('gOk').onclick=()=>{ tutupSheet(); let h='<table data-baru="1">'; for(let i=0;i<br;i++)h+='<tr>'+'<td><br></td>'.repeat(kl)+'</tr>'; cmd('insertHTML',h+'</table><p><br></p>');
+    const t=$('halaman').querySelector('table[data-baru]'); if(t){ t.removeAttribute('data-baru'); kursorKe(t.rows[0].cells[0]); tabAktif='tabel'; gambarTab(); gambarAlat(); toast('Tab ▦ Tabel: tambah kolom/baris ada di sini'); } };
+}
+$('inGambar').onchange=e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f)return;
+  const rd=new FileReader(); rd.onload=()=>{ const img=new Image(); img.onload=()=>{
+    const maks=1200, sk=Math.min(1,maks/Math.max(img.width,img.height)); const c=document.createElement('canvas'); c.width=Math.round(img.width*sk); c.height=Math.round(img.height*sk);
+    const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height);
+    const lebar=Math.min(c.width,Math.round(ukurHal(hal()).W-ukurHal(hal()).ml-ukurHal(hal()).mr));
+    cmd('insertHTML',`<img src="${c.toDataURL('image/jpeg',.85)}" style="width:${lebar}px">`); setTimeout(jadwalTata,100);
+  }; img.src=rd.result; }; rd.readAsDataURL(f);
+};
+
+/* =========================================================
+   PERINTAH: TABEL (diganti utuh lewat insertHTML agar bisa di-undo)
+   ========================================================= */
+function petaTabel(t){ // grid visual: [baris][kolom] -> sel
+  const g=[]; [...t.rows].forEach((tr,r)=>{ g[r]=g[r]||[]; let c=0; for(const td of tr.cells){ while(g[r][c])c++; for(let i=0;i<td.rowSpan;i++)for(let j=0;j<td.colSpan;j++){ g[r+i]=g[r+i]||[]; g[r+i][c+j]=td; } c+=td.colSpan; } }); return g; }
+function opsTabel(op){
+  const td=selTabel(); if(!td){ toast('Letakkan kursor di dalam tabel'); return; }
+  const t=td.closest('table');
+  if(op==='hapus'){ const r=document.createRange(); r.selectNode(t); const s=getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('delete'); sesudahUbah(); gambarTab(); gambarAlat(); return; }
+  const id='ts'+Date.now(); td.dataset.tanda=id; const salin=t.cloneNode(true); delete td.dataset.tanda;
+  const tdB=salin.querySelector(`[data-tanda="${id}"]`); tdB.removeAttribute('data-tanda');
+  const g=petaTabel(salin), trB=tdB.parentNode, ri=[...salin.rows].indexOf(trB); let ci=g[ri].indexOf(tdB);
+  const nKol=Math.max(...g.map(r=>r.length)); let fokus=tdB;
+  const selBaru=()=>{ const x=document.createElement('td'); x.innerHTML='<br>'; return x; };
+  const hapusLebar=()=>{ salin.querySelector(':scope > colgroup')?.remove(); salin.style.width='100%'; salin.style.tableLayout=''; };
+  if(op==='barisAtas'||op==='barisBawah'){
+    const tr=document.createElement('tr'); const rSumber=op==='barisAtas'?ri:ri+tdB.rowSpan-1;
+    for(let c=0;c<nKol;){ const sel=g[rSumber][c]; const span=sel?sel.colSpan:1; const x=selBaru(); if(span>1)x.colSpan=span; if(sel&&sel.style.backgroundColor)x.style.backgroundColor=sel.style.backgroundColor; tr.appendChild(x); c+=span; }
+    const ref=salin.rows[rSumber]; ref.parentNode.insertBefore(tr,op==='barisAtas'?ref:ref.nextSibling); fokus=tr.cells[0];
+  } else if(op==='kolomKiri'||op==='kolomKanan'){
+    const cPos=op==='kolomKiri'?ci:ci+tdB.colSpan; hapusLebar();
+    [...salin.rows].forEach((tr,r)=>{ const kanan=g[r][cPos], kiri=g[r][cPos-1];
+      if(kanan&&kiri===kanan){ if(!kanan._ok){ kanan.colSpan++; kanan._ok=1; } return; } // kolom di tengah sel gabungan
+      const x=selBaru(); if(kanan&&kanan.parentNode===tr)tr.insertBefore(x,kanan); else tr.appendChild(x); if(tr===trB)fokus=x; });
+  } else if(op==='hapusBaris'){
+    if(salin.rows.length<=1){ opsTabel('hapus'); return; }
+    salin.rows[ri].remove(); fokus=salin.rows[Math.min(ri,salin.rows.length-1)].cells[0];
+  } else if(op==='hapusKolom'){
+    if(nKol<=1){ opsTabel('hapus'); return; } hapusLebar();
+    const sudah=new Set(); g.forEach(r=>{ const sel=r[ci]; if(!sel||sudah.has(sel))return; sudah.add(sel); if(sel.colSpan>1)sel.colSpan--; else sel.remove(); });
+    [...salin.rows].forEach(tr=>{ if(!tr.cells.length)tr.remove(); }); fokus=salin.rows[Math.min(ri,salin.rows.length-1)]?.cells[0];
+  } else if(op==='gabung'){
+    const kanan=g[ri][ci+tdB.colSpan]; if(!kanan||kanan.rowSpan!==tdB.rowSpan){ toast('Tidak ada sel di sebelah kanan yang bisa digabung'); return; }
+    if(kanan.textContent.trim())tdB.insertAdjacentHTML('beforeend',' '+kanan.innerHTML); tdB.colSpan+=kanan.colSpan; kanan.remove();
+  } else if(op==='garis'){ salin.classList.toggle('tanpa-garis'); if(!salin.className)salin.removeAttribute('class'); toast(salin.classList.contains('tanpa-garis')?'Garis tabel disembunyikan (tetap terlihat tipis saat edit)':'Garis tabel ditampilkan'); }
+  else if(op==='ratakan'){ hapusLebar(); }
+  if(fokus)fokus.dataset.fokus='1';
+  // ganti tabel lama dengan yang baru (bisa di-undo)
+  const r=document.createRange(); r.selectNode(t); const s=getSelection(); s.removeAllRanges(); s.addRange(r);
+  document.execCommand('insertHTML',false,salin.outerHTML);
+  const f=$('halaman').querySelector('[data-fokus]'); if(f){ f.removeAttribute('data-fokus'); const r2=document.createRange(); r2.selectNodeContents(f); r2.collapse(true); s.removeAllRanges(); s.addRange(r2); rangeTersimpan=r2.cloneRange(); }
+  sesudahUbah(); gambarTab(); gambarAlat();
+}
+
+/* =========================================================
+   PERINTAH: GAMBAR (ketuk gambar untuk memilih)
+   ========================================================= */
+let gambarDipilih=null;
+function pilihGambar(img){
+  if(gambarDipilih)gambarDipilih.classList.remove('dipilih'); gambarDipilih=img;
+  if(img){ img.classList.add('dipilih'); tabAktif='gambar'; }
+  if(modeEdit){ gambarTab(); gambarAlat(); }
+}
+$('halaman').addEventListener('click',e=>{ if(!modeEdit)return; const img=e.target.closest('img'); pilihGambar(img||null); });
+function gantiGambar(ubah){ const img=gambarDipilih; if(!img)return; const b=img.cloneNode(); b.classList.remove('dipilih'); ubah(b);
+  const r=document.createRange(); r.selectNode(img); const s=getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('insertHTML',false,b.outerHTML);
+  const baru=[...$('halaman').querySelectorAll('img')].find(x=>x.src===b.src&&x.style.cssText===b.style.cssText); pilihGambar(baru||null); sesudahUbah(); }
+function lebarIsi(){ const U=ukurHal(hal()); return U.W-U.ml-U.mr; }
+function ukurGambar(v){ gantiGambar(b=>{ const now=parseFloat(b.style.width)||b.naturalWidth||200; let w=v==='+'?now*1.15:v==='-'?now/1.15:lebarIsi()*v/100; b.style.width=Math.round(Math.max(24,Math.min(lebarIsi(),w)))+'px'; b.style.height=''; }); }
+function rataGambar(a){ const img=gambarDipilih; if(!img)return; const p=img.closest('p,h1,h2,h3,li,td,div:not(#halaman)'); if(p&&p!==$('halaman')){ p.style.textAlign=a; sesudahUbah(); } else { gantiGambar(b=>{ b.style.display='block'; b.style.marginLeft=a==='left'?'0':'auto'; b.style.marginRight=a==='right'?'0':'auto'; }); } }
+function putarGambar(){ const img=gambarDipilih; if(!img)return; const c=document.createElement('canvas'), i=new Image(); i.onload=()=>{ c.width=i.naturalHeight; c.height=i.naturalWidth; const g=c.getContext('2d'); g.translate(c.width/2,c.height/2); g.rotate(Math.PI/2); g.drawImage(i,-i.naturalWidth/2,-i.naturalHeight/2);
+  const w=parseFloat(img.style.width)||i.naturalWidth, h2=w*i.naturalHeight/i.naturalWidth; gantiGambar(b=>{ b.src=c.toDataURL('image/jpeg',.9); b.style.width=Math.round(Math.min(lebarIsi(),h2))+'px'; }); }; i.src=img.src; }
+function hapusGambar(){ const img=gambarDipilih; if(!img)return; const r=document.createRange(); r.selectNode(img); const s=getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('delete'); pilihGambar(null); sesudahUbah(); }
+
+/* =========================================================
+   PERINTAH: HALAMAN
+   ========================================================= */
+const MARGIN={'Standar (2 cm)':[20,20,20,20],Normal:[25.4,25.4,25.4,25.4],Sempit:[12.7,12.7,12.7,12.7],Sedang:[25.4,25.4,19.1,19.1],Lebar:[25.4,25.4,50.8,50.8],'Sekolah (4-3-3-3)':[30,30,40,30]};
+function namaMargin(H){ for(const [n,[t,b,l,r]] of Object.entries(MARGIN)) if(Math.abs(H.mt-t)<.2&&Math.abs(H.mb-b)<.2&&Math.abs(H.ml-l)<.2&&Math.abs(H.mr-r)<.2)return n.split(' ')[0]; return 'Kustom'; }
+const cm=v=>String(+(v/10).toFixed(2)).replace('.',',');
+function setelahHal(){ cacheTinggiHF={}; terapkanTampilan(); jadwalSimpan(); gambarAlat(); }
+function pilihKertas(){ const H=hal();
+  const K=[['A4','A4','21 × 29,7 cm'],['F4','F4 / Folio','21,5 × 33 cm'],['Letter','Letter / Kuarto','21,6 × 27,9 cm'],['Legal','Legal','21,6 × 35,6 cm']]; if(H.kertas==='Kustom')K.unshift(['Kustom','Sesuai file',`${cm(H.lebarK)} × ${cm(H.tinggiK)} cm`]);
+  bukaSheet(`<h3>Ukuran kertas</h3><div class="opsi" style="margin-top:10px">${K.map(([v,n,d])=>`<button data-k="${v}" class="${H.kertas===v?'on':''}"><span class="ik">📄</span><span><b>${n}</b><small>${d}</small></span><span class="cek">✓</span></button>`).join('')}</div>`);
+  $('sheet').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ H.kertas=b.dataset.k; tutupSheet(); setelahHal(); }); }
+function pilihArah(){ const H=hal();
+  bukaSheet(`<h3>Arah kertas</h3><div class="opsi" style="margin-top:10px"><button data-a="portrait" class="${H.orient!=='landscape'?'on':''}"><span class="ik">▯</span><b>Tegak (potret)</b><span class="cek">✓</span></button><button data-a="landscape" class="${H.orient==='landscape'?'on':''}"><span class="ik">▭</span><b>Mendatar (lanskap)</b><span class="cek">✓</span></button></div>`);
+  $('sheet').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ H.orient=b.dataset.a; tutupSheet(); setelahHal(); }); }
+function pilihMargin(){ const H=hal(), now=namaMargin(H);
+  bukaSheet(`<h3>Margin (jarak tepi kertas)</h3><div class="opsi" style="margin-top:10px">${Object.entries(MARGIN).map(([n,[t,b,l,r]])=>`<button data-m="${n}" class="${now===n.split(' ')[0]?'on':''}"><span class="ik">⬚</span><span><b>${n}</b><small>Atas ${cm(t)} · Bawah ${cm(b)} · Kiri ${cm(l)} · Kanan ${cm(r)} cm</small></span><span class="cek">✓</span></button>`).join('')}
+    <button data-m="kustom" class="${now==='Kustom'?'on':''}"><span class="ik">✏️</span><span><b>Atur sendiri…</b><small>Atas ${cm(H.mt)} · Bawah ${cm(H.mb)} · Kiri ${cm(H.ml)} · Kanan ${cm(H.mr)} cm</small></span><span class="cek">✓</span></button></div>`);
+  $('sheet').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
+    if(b.dataset.m==='kustom'){ marginSendiri(); return; }
+    [H.mt,H.mb,H.ml,H.mr]=MARGIN[b.dataset.m]; H.margin=Math.round((H.mt+H.mb+H.ml+H.mr)/4); delete H.jarakHeader; delete H.jarakFooter; tutupSheet(); setelahHal(); }); }
+function marginSendiri(){ const H=hal(), v=x=>String(+(x/10).toFixed(2));
+  bukaSheet(`<h3>Atur margin sendiri (cm)</h3><div class="baris2"><div><label class="l">Atas</label><input type="number" step="0.1" id="mA" value="${v(H.mt)}"></div><div><label class="l">Bawah</label><input type="number" step="0.1" id="mB" value="${v(H.mb)}"></div></div>
+    <div class="baris2"><div><label class="l">Kiri</label><input type="number" step="0.1" id="mL" value="${v(H.ml)}"></div><div><label class="l">Kanan</label><input type="number" step="0.1" id="mR" value="${v(H.mr)}"></div></div>
+    <div class="aksi"><button onclick="tutupSheet()">Batal</button><button class="utama" id="mOk">Terapkan</button></div>`);
+  $('mOk').onclick=()=>{ const g=id=>Math.max(0,Math.min(10,parseFloat(String($(id).value).replace(',','.'))||0))*10; H.mt=g('mA');H.mb=g('mB');H.ml=g('mL');H.mr=g('mR'); H.margin=Math.round((H.mt+H.mb+H.ml+H.mr)/4); tutupSheet(); setelahHal(); }; }
+function pilihFontDasar(){ const H=hal();
+  bukaSheet(`<h3>Huruf dasar dokumen</h3><p class="ket">Dipakai untuk tulisan yang belum diatur jenis/ukuran hurufnya.</p><label class="l">Jenis huruf</label><div class="chip" id="fdF">${[...new Set([...FONT,H.font])].map(f=>`<button data-f="${f}" class="${H.font===f?'on':''}" style="font-family:${stackFont(f)}">${f}</button>`).join('')}</div>
+    <label class="l">Ukuran</label><div class="chip" id="fdU">${[...new Set([10,11,12,13,14,16,H.ukuran])].sort((a,b)=>a-b).map(u=>`<button data-u="${u}" class="${H.ukuran===u?'on':''}">${String(u).replace('.',',')} pt</button>`).join('')}</div>
+    <div class="aksi"><button class="utama" onclick="tutupSheet()">Selesai</button></div>`);
+  $('fdF').querySelectorAll('button').forEach(b=>b.onclick=()=>{ H.font=b.dataset.f; $('fdF').querySelectorAll('button').forEach(z=>z.classList.toggle('on',z===b)); setelahHal(); });
+  $('fdU').querySelectorAll('button').forEach(b=>b.onclick=()=>{ H.ukuran=+b.dataset.u; $('fdU').querySelectorAll('button').forEach(z=>z.classList.toggle('on',z===b)); setelahHal(); }); }
+function aturHF(){ const H=hal(), dariFile=!!(H.headerHTML||H.footerHTML||H.headerHTML1||H.footerHTML1);
+  const o=(v,t,sel)=>`<option value="${v}" ${String(sel)===String(v)?'selected':''}>${t}</option>`; const rata=sel=>o('kiri','Kiri',sel)+o('tengah','Tengah',sel)+o('kanan','Kanan',sel);
+  bukaSheet(`<h3>Nomor halaman, header & footer</h3>
+    <label class="l">Nomor halaman</label><div class="chip" id="hfPos">${[['tidak','Tanpa'],['bawah-tengah','Bawah tengah'],['bawah-kanan','Bawah kanan'],['bawah-kiri','Bawah kiri'],['atas-kanan','Atas kanan'],['atas-tengah','Atas tengah']].map(([v,t])=>`<button data-v="${v}" class="${H.nomorPos===v?'on':''}">${t}</button>`).join('')}</div>
+    <label class="l">Bentuk nomor</label><div class="chip" id="hfFmt">${[['{n}','1'],['- {n} -','- 1 -'],['Halaman {n}','Halaman 1'],['Halaman {n} dari {N}','Halaman 1 dari 3'],['{n}/{N}','1/3']].map(([v,t])=>`<button data-v="${v}" class="${H.nomorFmt===v?'on':''}">${t}</button>`).join('')}</div>
+    ${dariFile?`<label class="cekbaris" style="background:#eef3fb;border-radius:10px;padding:10px;margin-top:12px"><input type="checkbox" id="hfFile" checked> Pakai header/footer dari file Word (kop, logo, dll.)</label>`:''}
+    <label class="l">Teks header (atas)</label><div class="baris2"><input type="text" id="hfH" value="${esc(H.header)}" placeholder="mis. Tugas Bahasa Indonesia" style="flex:2"><select id="hfHR">${rata(H.headerRata)}</select></div>
+    <label class="l">Teks footer (bawah)</label><div class="baris2"><input type="text" id="hfF" value="${esc(H.footer)}" placeholder="mis. Nama – Kelas" style="flex:2"><select id="hfFR">${rata(H.footerRata)}</select></div>
+    <label class="cekbaris"><input type="checkbox" id="hfS" ${H.lewatiPertama?'checked':''}> Halaman pertama (sampul) tanpa nomor, header & footer</label>
+    <div class="aksi"><button onclick="tutupSheet()">Batal</button><button class="utama" id="hfOk">Terapkan</button></div>`);
+  let pos=H.nomorPos, fmt=H.nomorFmt;
+  $('hfPos').querySelectorAll('button').forEach(b=>b.onclick=()=>{ pos=b.dataset.v; $('hfPos').querySelectorAll('button').forEach(z=>z.classList.toggle('on',z===b)); });
+  $('hfFmt').querySelectorAll('button').forEach(b=>b.onclick=()=>{ fmt=b.dataset.v; $('hfFmt').querySelectorAll('button').forEach(z=>z.classList.toggle('on',z===b)); });
+  $('hfOk').onclick=()=>{ Object.assign(H,{nomorPos:pos,nomorFmt:fmt,header:$('hfH').value.trim(),headerRata:$('hfHR').value,footer:$('hfF').value.trim(),footerRata:$('hfFR').value,lewatiPertama:$('hfS').checked});
+    if($('hfFile')&&!$('hfFile').checked){ delete H.headerHTML; delete H.footerHTML; delete H.headerHTML1; delete H.footerHTML1; }
+    tutupSheet(); if(modeTampil!=='lembar')gantiTampilan('lembar'); else setelahHal(); };
+}
+
+/* =========================================================
+   PERINTAH: LIHAT
+   ========================================================= */
+function cariGanti(){
+  bukaSheet(`<h3>Cari & ganti</h3><label class="l">Cari</label><input type="text" id="cQ" placeholder="kata yang dicari"><label class="l">Ganti dengan</label><input type="text" id="cG" placeholder="(boleh kosong)">
+    <p class="ket" id="cInfo" style="margin-top:10px"></p><div class="aksi"><button onclick="tutupSheet()">Tutup</button><button id="cCari">Cari</button><button class="utama" id="cGanti">Ganti semua</button></div>`);
+  const teksNodes=()=>{ const w=document.createTreeWalker($('halaman'),NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('.ti-titik')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}); const a=[]; while(w.nextNode())a.push(w.currentNode); return a; };
+  $('cCari').onclick=()=>{ const q=$('cQ').value; if(!q)return; const n=teksNodes().reduce((t,x)=>t+x.nodeValue.split(q).length-1,0); $('cInfo').textContent=`Ditemukan ${n} kali`;
+    const x=teksNodes().find(x=>x.nodeValue.includes(q)); if(x){ x.parentNode.scrollIntoView({block:'center'}); } };
+  $('cGanti').onclick=()=>{ const q=$('cQ').value, g=$('cG').value; if(!q)return; let n=0; teksNodes().forEach(x=>{ const c=x.nodeValue.split(q).length-1; if(c){ n+=c; x.nodeValue=x.nodeValue.split(q).join(g); } }); $('cInfo').textContent=`${n} diganti`; sesudahUbah(); };
+}
+function infoJumlah(){ const i=infoDok(); bukaSheet(`<h3>Info dokumen</h3><div class="opsi" style="margin-top:10px">
+  <button><span class="ik">📄</span><span><b>${modeTampil==='lembar'?jumlahHal:'–'} halaman</b><small>${modeTampil==='lembar'?'':'Buka tampilan Halaman untuk menghitung'}</small></span></button>
+  <button><span class="ik">🔤</span><b>${i.kata.toLocaleString('id-ID')} kata</b></button><button><span class="ik">🔡</span><b>${i.huruf.toLocaleString('id-ID')} karakter</b></button></div>`); }
+
+/* =========================================================
+   SIMPAN: WORD & PDF
+   ========================================================= */
+const namaAman=n=>(n||'dokumen').replace(/[\\/:*?"<>|#&']/g,'').trim()||'dokumen';
+async function kirimFile(blob,namaFile,bagikan){
+  if(bagikan){ try{ const file=new File([blob],namaFile,{type:blob.type}); if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:namaFile}); return; } }catch(e){ if(e.name==='AbortError')return; } toast('HP ini tidak mendukung Bagikan, file diunduh saja'); }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=namaFile; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+  toast('✅ Tersimpan: '+namaFile+' (cek folder Download)',3200);
+}
+function menuSimpan(){
+  simpanSekarang(); const bisaBagi=!!navigator.canShare;
+  bukaSheet(`<h3>Simpan "${esc(fileAktif.nama)}"</h3><p class="ket">Dokumen juga sudah tersimpan otomatis di HP ini.</p><div class="opsi">
+    <button id="sDocx"><span class="ik">📘</span><span><b>Simpan sebagai Word (.docx)</b><small>Bisa dibuka & diedit lagi di Word, WPS, atau di sini</small></span></button>
+    <button id="sPdf"><span class="ik">📕</span><span><b>Simpan sebagai PDF</b><small>Untuk dikirim/dicetak, sama seperti tampilan Halaman</small></span></button>
+    ${bisaBagi?`<button id="sBagiD"><span class="ik">📤</span><span><b>Bagikan Word</b><small>ke WhatsApp, Drive, email…</small></span></button><button id="sBagiP"><span class="ik">📤</span><span><b>Bagikan PDF</b><small>ke WhatsApp, Drive, email…</small></span></button>`:''}
+    <button id="sNama"><span class="ik">✏️</span><span><b>Ganti nama dokumen</b><small>${esc(fileAktif.nama)}</small></span></button></div>`);
+  $('sDocx').onclick=()=>simpanDocx(false); $('sPdf').onclick=()=>simpanPdf(false);
+  if(bisaBagi){ $('sBagiD').onclick=()=>simpanDocx(true); $('sBagiP').onclick=()=>simpanPdf(true); }
+  $('sNama').onclick=()=>gantiNama();
+}
+async function simpanDocx(bagi){ tutupSheet(); muat(true);
+  try{ const akar=document.createElement('div'); akar.innerHTML=isiBersih(); const blob=await htmlKeDocx(akar,hal()); muat(false); kirimFile(blob,namaAman(fileAktif.nama)+'.docx',bagi); }
+  catch(e){ console.error(e); muat(false); toast('❌ Gagal membuat file Word'); } }
+async function simpanPdf(bagi){ tutupSheet(); muat(true);
+  try{ const blob=await pdfDokumen(); muat(false); kirimFile(blob,namaAman(fileAktif.nama)+'.pdf',bagi); }
+  catch(e){ console.error(e); muat(false); toast('❌ Gagal membuat PDF'); } }
+
+/* =========================================================
+   MULAI
+   ========================================================= */
 let promptPasang=null;
-window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); promptPasang=e; $('btnPasang').style.display='block'; });
-window.addEventListener('appinstalled',()=>{ $('btnPasang').style.display='none'; toast('✅ Kantor Saku terpasang di HP'); });
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); promptPasang=e; $('btnPasang').style.display='flex'; });
+window.addEventListener('appinstalled',()=>{ $('btnPasang').style.display='none'; toast('✅ Tulis Saku terpasang di HP'); });
 async function pasangApp(){ if(!promptPasang)return; promptPasang.prompt(); await promptPasang.userChoice; promptPasang=null; $('btnPasang').style.display='none'; }
-if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
-
-try{document.execCommand('defaultParagraphSeparator',false,'p')}catch(e){}
-(async()=>{ await DB.buka(); tampilBeranda();
-  if(!window.docx||!window.XLSX||!window.mammoth)setTimeout(()=>{ if(!window.docx||!window.XLSX||!window.mammoth)toast('⚠️ Butuh internet saat pertama dibuka',4000); },3000);
-})();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+document.addEventListener('visibilitychange',()=>{ if(document.hidden)simpanSekarang(); });
+window.addEventListener('beforeunload',()=>{ simpanSekarang(); });
+try{ document.execCommand('defaultParagraphSeparator',false,'p'); }catch(e){}
+/* ---------- membuka file langsung dari HP/laptop ---------- */
+// Laptop: "Buka dengan → Tulis Saku" (aplikasi terpasang)
+if('launchQueue' in window){ launchQueue.setConsumer(async p=>{ if(!p.files||!p.files.length)return; await siap; const f=await p.files[0].getFile(); bukaBerkas(f); }); }
+// HP: "Bagikan → Tulis Saku" (file dititipkan service worker)
+async function terimaBagikan(){
+  if(!new URLSearchParams(location.search).has('terima'))return;
+  history.replaceState(null,'',location.pathname);
+  try{ const c=await caches.open('ts-terima'); const r=await c.match('./berkas-masuk'); if(!r){ toast('File tidak ditemukan, coba bagikan lagi'); return; }
+    const nama=decodeURIComponent(r.headers.get('X-Nama')||'dokumen.docx'); const blob=await r.blob(); await c.delete('./berkas-masuk');
+    bukaBerkas(new File([blob],nama,{type:blob.type})); }catch(e){ console.error(e); toast('Gagal menerima file'); }
+}
+let siapOk; const siap=new Promise(r=>siapOk=r);
+(async()=>{ await DB.buka(); tampilBeranda(); siapOk(); terimaBagikan();
+  setTimeout(()=>{ if(!window.docx||!window.jspdf||!window.JSZip)toast('⚠️ Perlu internet saat pertama kali dibuka',4000); },3500); })();
 </script>
 </body>
 </html>
