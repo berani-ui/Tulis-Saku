@@ -1,0 +1,16 @@
+{
+  "name": "Kantor Saku – Dokumen & Tabel",
+  "short_name": "Kantor Saku",
+  "description": "Buat, baca, dan edit dokumen (.docx) dan tabel (.xlsx), simpan ke PDF. Created by ALF KEREN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f2f4f8",
+  "theme_color": "#1e5bd8",
+  "lang": "id",
+  "icons": [
+    {"src": "ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
